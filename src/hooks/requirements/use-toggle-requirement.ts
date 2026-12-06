@@ -6,10 +6,7 @@ import { useMutationAction } from "../shared";
 
 export const useToggleRequirement = () => {
     const { mutate, isLoading } = useMutationAction(
-        async (id: string): Promise<RequirementInterface> => {
-            const res = await requirementsService.toggleHandler(id);
-            return res.data;
-        },
+        (id: string, isDone?: boolean): Promise<RequirementInterface> => requirementsService.toggleHandler(id, isDone),
         {
             successMessage: requirementsConstants.messages.toggleSuccess,
             errorFallback: requirementsConstants.errors.toggleFailed,

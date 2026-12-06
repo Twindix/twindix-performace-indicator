@@ -1,20 +1,8 @@
-import { apisData } from "@/data";
-import type { DashboardInterface, DashboardMetricsInterface, HealthScoreInterface } from "@/interfaces";
-import { apiClient } from "@/lib/axios";
+import { apisData } from "@/constants";
+import type { DashboardInterface } from "@/interfaces";
+import { api } from "@/lib/api";
 
 export const dashboardService = {
-    fullHandler: async (sprintId: string): Promise<DashboardInterface> => {
-        const { data } = await apiClient.get<DashboardInterface>(apisData.dashboard.full(sprintId));
-        return data;
-    },
-
-    healthScoreHandler: async (sprintId: string): Promise<HealthScoreInterface> => {
-        const { data } = await apiClient.get<HealthScoreInterface>(apisData.dashboard.healthScore(sprintId));
-        return data;
-    },
-
-    metricsHandler: async (sprintId: string): Promise<DashboardMetricsInterface> => {
-        const { data } = await apiClient.get<DashboardMetricsInterface>(apisData.dashboard.metrics(sprintId));
-        return data;
-    },
+    /** Admins get the team view (`scope: "team"`), members their own numbers (`scope: "me"`). */
+    getHandler: () => api.get<DashboardInterface>(apisData.analytics.dashboard),
 };

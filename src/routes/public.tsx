@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 
 import { useAuth } from "@/hooks";
-import { routesData } from "@/data";
+import { routesData } from "@/constants";
 
 export const PublicRoute = () => {
     const { isAuthenticated } = useAuth();

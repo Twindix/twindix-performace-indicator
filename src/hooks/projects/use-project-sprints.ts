@@ -1,84 +1,28 @@
-import { useCallback, useEffect, useState } from "react";
-
+import { MAX_PER_PAGE, PROJECT_SPRINTS_CACHE } from "@/constants";
 import type { SprintInterface } from "@/interfaces";
 import { projectsService } from "@/services";
 
+import { invalidateCachedList, seedCachedList, useSessionCachedList } from "../shared";
+
 /**
- * Cached reader for a project's sprints.
- *
- * Used by the topbar dropdown and by callers that just need to read sprints
- * for the active project. `useAppInit` seeds the cache on cold start so the
- * topbar doesn't refetch the same list. Sprint mutations
- * (create/update/delete/activate) invalidate the cache so the next read fetches
- * fresh. TTL = 60s as a backstop.
+ * A project's sprints, read through the shared list cache. The topbar and app start-up
+ * share one copy; sprint create/update/delete/activate invalidate it. Entries go stale
+ * after 60s as a backstop.
  */
+const { keyPrefix: KEY_PREFIX, ttlMs: TTL_MS } = PROJECT_SPRINTS_CACHE;
 
-interface CacheEntry {
-    projectId: string;
-    sprints: SprintInterface[];
-    at: number;
-}
+const keyFor = (projectId: string) => `${KEY_PREFIX}${projectId}`;
 
-const TTL_MS = 60_000;
+export const seedProjectSprintsCache = (projectId: string, sprints: SprintInterface[]) =>
+    seedCachedList(keyFor(projectId), sprints);
 
-let cache: CacheEntry | null = null;
-const inflightMap = new Map<string, Promise<SprintInterface[]>>();
-const subscribers = new Set<() => void>();
-
-const notify = () => subscribers.forEach((fn) => fn());
-
-const isFresh = (projectId: string): boolean =>
-    cache !== null && cache.projectId === projectId && Date.now() - cache.at < TTL_MS;
-
-/** Seed the cache from outside (e.g. `useAppInit` already fetched these sprints). */
-export const seedProjectSprintsCache = (projectId: string, sprints: SprintInterface[]) => {
-    cache = { projectId, sprints, at: Date.now() };
-    notify();
-};
-
-/** Drop the cache so the next read fetches fresh. Call after sprint mutations. */
-export const invalidateProjectSprintsCache = () => {
-    cache = null;
-    inflightMap.clear();
-    notify();
-};
+export const invalidateProjectSprintsCache = () => invalidateCachedList(KEY_PREFIX);
 
 export const useProjectSprints = (projectId: string | null | undefined) => {
-    const [, forceTick] = useState(0);
-
-    useEffect(() => {
-        const onChange = () => forceTick((n) => n + 1);
-        subscribers.add(onChange);
-        return () => {
-            subscribers.delete(onChange);
-        };
-    }, []);
-
-    useEffect(() => {
-        if (!projectId) return;
-        if (isFresh(projectId)) return;
-        if (inflightMap.has(projectId)) return;
-
-        const req = projectsService.sprintsHandler(projectId)
-            .then((arr) => {
-                cache = { projectId, sprints: arr, at: Date.now() };
-                notify();
-                return arr;
-            })
-            .catch((err) => {
-                notify();
-                throw err;
-            })
-            .finally(() => inflightMap.delete(projectId));
-        inflightMap.set(projectId, req);
-    }, [projectId]);
-
-    const sprints = projectId && isFresh(projectId) ? cache!.sprints : [];
-    const isLoading = !!projectId && !isFresh(projectId) && inflightMap.has(projectId);
-
-    const refetch = useCallback(() => {
-        invalidateProjectSprintsCache();
-    }, []);
-
-    return { sprints, isLoading, refetch };
+    const { data, isLoading, refetch } = useSessionCachedList<SprintInterface>(
+        keyFor(projectId ?? ""),
+        () => projectsService.sprintsHandler(projectId ?? "", { per_page: MAX_PER_PAGE }).then((page) => page.data),
+        { enabled: !!projectId, ttlMs: TTL_MS, silent: true, context: "projects.sprints" },
+    );
+    return { sprints: data, isLoading, refetch };
 };

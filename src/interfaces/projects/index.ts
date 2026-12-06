@@ -1,27 +1,29 @@
-import type { PaginatedResponseInterface, PaginationParamsInterface } from "@/interfaces/common";
+import type { ListParams, Paginated } from "@/interfaces/api";
+import type { UserBrief } from "@/interfaces/common";
 
-export interface ProjectCreatorInterface {
-    id: string;
-    full_name: string;
-    avatar_initials: string;
-}
+export type ProjectStatus = "planning" | "active" | "on_hold" | "completed" | "archived";
 
-export interface ProjectInterface {
+/** `GET /projects` row. */
+export interface ProjectSummaryInterface {
     id: string;
     name: string;
+    status: ProjectStatus;
+    sprint_count: number;
+    member_count: number;
+    tasks_total: number;
+}
+
+/** `GET /projects/{id}`: the summary plus every field. The list only has the summary ones. */
+export interface ProjectInterface extends Partial<Omit<ProjectSummaryInterface, "id" | "name" | "status">> {
+    id: string;
+    name: string;
+    status: ProjectStatus;
     description?: string | null;
     start_date?: string | null;
     end_date?: string | null;
-    status: "planning" | "active" | "completed" | "on_hold";
-    sprint_count?: number;
-    member_count?: number;
-    created_by?: ProjectCreatorInterface | null;
+    created_by?: UserBrief | null;
     created_at?: string;
-    // Inline counts — always returned by listing API
-    tasks_total?: number;
-    // legacy aliases — keep for any older code paths
-    sprints_count?: number;
-    members_count?: number;
+    updated_at?: string;
 }
 
 export interface CreateProjectPayloadInterface {
@@ -29,30 +31,23 @@ export interface CreateProjectPayloadInterface {
     description?: string;
     start_date?: string;
     end_date?: string;
-    status?: ProjectInterface["status"];
+    status?: ProjectStatus;
 }
 
-export interface UpdateProjectPayloadInterface extends Partial<CreateProjectPayloadInterface> {}
+export type UpdateProjectPayloadInterface = Partial<CreateProjectPayloadInterface>;
 
+/** `GET /projects/list` (pickers). */
 export interface ProjectLiteInterface {
     id: string;
     name: string;
-    status: ProjectInterface["status"];
+    status: ProjectStatus;
 }
 
-export type ProjectsListResponseInterface = PaginatedResponseInterface<ProjectInterface>;
+export type ProjectsListResponseInterface = Paginated<ProjectInterface>;
 
-export interface ProjectsListFiltersInterface extends PaginationParamsInterface {
+/** Filters of `GET /projects`; `deleted=1` (admins) lists deleted projects. */
+export interface ProjectsListFiltersInterface extends ListParams {
     status?: string;
+    created_by?: string;
+    deleted?: 0 | 1;
 }
-
-export type {
-    ProjectAnalyticsResponseInterface,
-    ProjectAnalyticsSummaryInterface,
-    ProjectAnalyticsStatsInterface,
-    ProjectAnalyticsContributorInterface,
-    ProjectAnalyticsVelocityPointInterface,
-    ProjectAnalyticsBurnChartInterface,
-    ProjectAnalyticsTaskStatusInterface,
-    ProjectAnalyticsBlockerSourcesInterface,
-} from "./analytics";

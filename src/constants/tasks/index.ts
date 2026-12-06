@@ -1,29 +1,93 @@
+import { TaskPriority } from "@/enums";
+import type { AddTaskFormState, TaskStatus } from "@/interfaces";
+
+/** Task statuses in flow order (guide section 5). */
+export const TASK_STATUSES = [
+    { status: "archive", label: "Archive", color: "bg-text-muted" },
+    { status: "ready", label: "Ready", color: "bg-primary" },
+    { status: "in_progress", label: "In Progress", color: "bg-warning" },
+    { status: "done", label: "Done", color: "bg-success" },
+    { status: "not_done", label: "Not Done", color: "bg-error" },
+] as const;
+
+/** Allowed status moves. `forward` moves are open to the assignee; `back` moves (and reopening) are admin-only. */
+export const TASK_STATUS_MOVES: Record<TaskStatus, { forward: TaskStatus[]; back: TaskStatus[] }> = {
+    archive: { forward: ["ready"], back: [] },
+    ready: { forward: ["in_progress"], back: ["archive"] },
+    in_progress: { forward: ["done", "not_done"], back: ["ready"] },
+    done: { forward: [], back: ["in_progress"] },
+    not_done: { forward: [], back: ["in_progress"] },
+};
+
+/** Finished tasks: their requirements are frozen until reopened. */
+export const FINISHED_TASK_STATUSES: TaskStatus[] = ["done", "not_done"];
+
+/** Task priorities in order, with the colour used in the add-task picker. */
+export const TASK_PRIORITY_OPTIONS = [
+    { value: TaskPriority.Low, label: "Low", color: "text-blue-500" },
+    { value: TaskPriority.Medium, label: "Medium", color: "text-yellow-500" },
+    { value: TaskPriority.High, label: "High", color: "text-orange-500" },
+    { value: TaskPriority.Critical, label: "Critical", color: "text-red-500" },
+] as const;
+
+export const TASK_STATUS_FILTER_OPTIONS = TASK_STATUSES.map(({ status, label }) => ({ value: status, label }));
+export const TASK_PRIORITY_FILTER_OPTIONS = TASK_PRIORITY_OPTIONS.map(({ value, label }) => ({ value, label }));
+export const TASK_TYPE_FILTER_OPTIONS = [
+    { value: "feature", label: "Feature" },
+    { value: "bug", label: "Bug" },
+] as const;
+
+/** Filters on the Tasks page (each "all" by default). */
+export const TASK_FILTER_KEYS = ["status", "priority", "type", "assigned_to"] as const;
+export const TASK_PRIORITY_VARIANT: Record<string, "error" | "warning" | "default" | "secondary"> = {
+    [TaskPriority.Critical]: "error",
+    [TaskPriority.High]: "warning",
+    [TaskPriority.Medium]: "default",
+    [TaskPriority.Low]: "secondary",
+};
+
 export const tasksConstants = {
     errors: {
         fetchFailed: "Failed to load tasks.",
         createFailed: "Failed to create task.",
         updateFailed: "Failed to update task.",
         deleteFailed: "Failed to delete task.",
-        attachmentUploadFailed: "Failed to upload attachment.",
-        attachmentDeleteFailed: "Failed to delete attachment.",
-        tagAddFailed: "Failed to add tag.",
-        tagRemoveFailed: "Failed to remove tag.",
-        commentAddFailed: "Failed to add comment.",
-        commentUpdateFailed: "Failed to update comment.",
-        commentDeleteFailed: "Failed to delete comment.",
-        markCompleteFailed: "Failed to send for approval.",
+        createRequirementsFailed: "Task created, but some requirements failed to save.",
+        moveFailed: "Failed to move the task.",
+        historyFailed: "Failed to load the task history.",
     },
     messages: {
         createSuccess: "Task created.",
         updateSuccess: "Task updated.",
         deleteSuccess: "Task deleted.",
-        attachmentUploadSuccess: "Attachment uploaded.",
-        attachmentDeleteSuccess: "Attachment deleted.",
-        tagAddSuccess: "Tag added.",
-        tagRemoveSuccess: "Tag removed.",
-        commentAddSuccess: "Comment added.",
-        commentUpdateSuccess: "Comment updated.",
-        commentDeleteSuccess: "Comment deleted.",
-        markCompleteSuccess: "Sent for manager approval.",
+        movedSuccess: "Task moved to the other sprint.",
     },
+};
+
+/** The add-task form when it opens. */
+export const EMPTY_ADD_TASK_FORM: AddTaskFormState = {
+    title: "",
+    description: "",
+    assigned_to: "",
+    priority: TaskPriority.Medium,
+    estimatedHours: 0,
+    requirements: [],
+    startTime: "",
+    deadline: "",
+};
+
+/** History entry types and system reasons, as shown in the task history (translation keys). */
+export const TASK_EVENT_LABELS: Record<string, string> = {
+    created: "Created",
+    updated: "Updated",
+    status_changed: "Status changed",
+    moved: "Moved to another sprint",
+    closed: "Closed",
+};
+
+export const TASK_EVENT_REASONS: Record<string, string> = {
+    start_time_reached: "Start time reached",
+    user_deactivated: "Assignee deactivated",
+    removed_from_project: "Assignee removed from project",
+    sprint_completed: "Sprint completed",
 };

@@ -1,7 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 
-import { runAction, type RunActionOptions } from "@/lib/handle-action";
+import { runAction } from "@/lib/api";
+import type { RunActionOptions } from "@/interfaces";
 
+
+/** Options every create/update hook accepts: where to send server field errors (422). */
 export const useMutationAction = <TArgs extends unknown[], TResult>(
     fn: (...args: TArgs) => Promise<TResult>,
     options: RunActionOptions = {},

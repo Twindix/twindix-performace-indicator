@@ -1,39 +1,4 @@
-import type { RoleTier } from "@/constants/permissions";
-
-export interface ApiSuccessResponse<T> {
-    data: T;
-    isSuccess?: boolean;
-    message?: string;
-}
-
-export interface PaginationMetaInterface {
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
-    from: number | null;
-    to: number | null;
-    path?: string;
-    links?: Array<{ url: string | null; label: string; page: number | null; active: boolean }>;
-}
-
-export interface PaginationLinksInterface {
-    first: string | null;
-    last: string | null;
-    prev: string | null;
-    next: string | null;
-}
-
-export interface PaginatedResponseInterface<T> {
-    data: T[];
-    meta: PaginationMetaInterface;
-    links?: PaginationLinksInterface;
-}
-
-export interface PaginationParamsInterface {
-    page?: number;
-    per_page?: number;
-}
+import type { RoleTier } from "@/interfaces";
 
 export interface UserSettingsInterface {
     dark_mode: boolean | null;
@@ -42,32 +7,26 @@ export interface UserSettingsInterface {
     date_format: string | null;
 }
 
-export interface UserTeamInterface {
-    id: string;
-    name: string;
-}
 
-export interface UserInterface {
+/** Another user inside an object (assignee, creator…), or null. */
+export interface UserBrief {
     id: string;
     full_name: string;
-    email: string;
-    role_label: string | null;
-    role_tier: RoleTier;
-    team: UserTeamInterface;
     avatar_initials: string;
-    account_status: string | null;
-    presence_status: string | null;
-    last_seen_at: string | null;
-    settings: UserSettingsInterface;
-    created_at: string;
-    // Additional properties expected by the code
-    name?: string; // Alias for full_name
-    avatar?: string; // Alias for avatar_initials
-    role?: string; // Alias for role_label
-    status?: string; // Alias for account_status
 }
 
-export interface ThemeContextInterface {
-    isDarkMode: boolean;
-    onToggleTheme: () => void;
+/** A user as `GET /users/{id}`, `GET /auth/me` and login return it. Email, account status, last seen and settings are
+ *  sent only to admins or the user themself, so they are optional. */
+export interface UserInterface extends UserBrief {
+    email?: string;
+    role_tier: RoleTier;
+    role_label: string | null;
+    account_status?: string;
+    presence_status: string | null;
+    last_seen_at?: string | null;
+    settings?: UserSettingsInterface;
+    projects_count?: number;
+    created_at?: string;
+    updated_at?: string;
 }
+

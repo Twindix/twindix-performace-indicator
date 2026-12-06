@@ -1,28 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { PaginatedResponseInterface, PaginationMetaInterface } from "@/interfaces";
-import { type RunActionOptions, runAction } from "@/lib/handle-action";
+import type { Paginated, Pagination, UsePaginatedQueryOptions, UsePaginatedQueryResult } from "@/interfaces";
+import { runAction } from "@/lib/api";
 
-export interface UsePaginatedQueryOptions extends RunActionOptions {
-    enabled?: boolean;
-    initialPage?: number;
-    initialPerPage?: number;
-}
-
-export interface UsePaginatedQueryResult<T> {
-    items: T[];
-    meta: PaginationMetaInterface | null;
-    page: number;
-    perPage: number;
-    isLoading: boolean;
-    setPage: (page: number) => void;
-    setPerPage: (perPage: number) => void;
-    refetch: () => Promise<PaginatedResponseInterface<T> | null>;
-    setItems: (updater: T[] | ((prev: T[]) => T[])) => void;
-}
-
-export const usePaginatedQuery = <T>(
-    fn: (params: { page: number; per_page: number }) => Promise<PaginatedResponseInterface<T>>,
+export const usePaginatedQuery = <T extends { id: string }>(
+    fn: (params: { page: number; per_page: number }) => Promise<Paginated<T>>,
     deps: ReadonlyArray<unknown>,
     options: UsePaginatedQueryOptions = {},
 ): UsePaginatedQueryResult<T> => {
@@ -31,8 +13,9 @@ export const usePaginatedQuery = <T>(
     const [page, setPageState] = useState(initialPage);
     const [perPage, setPerPageState] = useState(initialPerPage);
     const [items, setItemsState] = useState<T[]>([]);
-    const [meta, setMeta] = useState<PaginationMetaInterface | null>(null);
+    const [meta, setMeta] = useState<Pagination | null>(null);
     const [isLoading, setIsLoading] = useState(enabled);
+    const [isError, setIsError] = useState(false);
 
     const fnRef = useRef(fn);
     fnRef.current = fn;
@@ -49,7 +32,7 @@ export const usePaginatedQuery = <T>(
     const silent = runOptions.silent;
     const context = runOptions.context;
 
-    const refetch = useCallback(async (): Promise<PaginatedResponseInterface<T> | null> => {
+    const refetch = useCallback(async (): Promise<Paginated<T> | null> => {
         if (!enabled) {
             setIsLoading(false);
             return null;
@@ -62,6 +45,7 @@ export const usePaginatedQuery = <T>(
                 () => fnRef.current({ page, per_page: perPage }),
                 { errorFallback, silent, context },
             );
+            setIsError(!result);
             if (result) {
                 const incoming = result.data ?? [];
                 setItemsState((prev) => (shouldAppend ? [...prev, ...incoming] : incoming));
@@ -123,5 +107,21 @@ export const usePaginatedQuery = <T>(
         setItemsState((prev) => (typeof updater === "function" ? (updater as (p: T[]) => T[])(prev) : updater));
     }, []);
 
-    return { items, meta, page, perPage, isLoading, setPage, setPerPage, refetch, setItems };
+    const patchItem = useCallback((item: T) => {
+        setItemsState((prev) => prev.map((x) => (x.id === item.id ? { ...x, ...item } : x)));
+    }, []);
+
+    const upsertItem = useCallback((item: T) => {
+        setItemsState((prev) => (prev.some((x) => x.id === item.id) ? prev.map((x) => (x.id === item.id ? item : x)) : [...prev, item]));
+    }, []);
+
+    const removeItem = useCallback((id: string) => {
+        setItemsState((prev) => prev.filter((x) => x.id !== id));
+    }, []);
+
+    const prependItem = useCallback((item: T) => {
+        setItemsState((prev) => [item, ...prev]);
+    }, []);
+
+    return { items, meta, page, perPage, isLoading, isError, setPage, setPerPage, refetch, setItems, patchItem, upsertItem, removeItem, prependItem };
 };

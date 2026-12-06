@@ -1,26 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { runAction } from "@/lib/handle-action";
+import { runAction } from "@/lib/api";
+import type { CacheEntry, UseSessionCachedListOptions } from "@/interfaces";
 
 /**
- * Cross-mount cached list fetcher.
+ * Cross-mount cached list fetcher, shared by every view that reads the same `key`.
  *
- * Use for small "lookup table" endpoints (users-lite, teams-lite, projects-lite)
- * that don't change often and are needed by multiple views. The fetch happens
- * once per session per `key`; subsequent mounts read from the shared cache.
- * Calls to `refetch` clear the cache and re-fetch — all mounted subscribers
- * receive the new data.
+ * Use for small lookup lists (users-lite, projects-lite, a project's sprints) that several
+ * views need. The first mount fetches; later mounts read the cache. `ttlMs` makes an entry
+ * go stale after a while; `refetch`, `invalidateCachedList` and `seedCachedList` let other
+ * code refresh it, and every mounted reader re-renders with the new data.
  *
  *   const { data, isLoading, refetch } = useSessionCachedList("users.lite", () => ..., {
  *       errorFallback: "Failed to load users",
  *       context: "users.listLite",
  *   });
  */
-
-interface CacheEntry {
-    data: unknown[] | null;
-    inflight: Promise<unknown[]> | null;
-}
 
 const cache = new Map<string, CacheEntry>();
 const subscribers = new Map<string, Set<() => void>>();
@@ -32,26 +27,42 @@ const notify = (key: string) => {
 const ensureEntry = (key: string): CacheEntry => {
     let entry = cache.get(key);
     if (!entry) {
-        entry = { data: null, inflight: null };
+        entry = { data: null, at: 0, inflight: null };
         cache.set(key, entry);
     }
     return entry;
 };
 
-export interface UseSessionCachedListOptions {
-    errorFallback?: string;
-    silent?: boolean;
-    context?: string;
-}
+const isFresh = (entry: CacheEntry | undefined, ttlMs?: number): boolean =>
+    !!entry && entry.data !== null && (ttlMs === undefined || Date.now() - entry.at < ttlMs);
+
+/** Put data in the cache from outside (e.g. a list another request already fetched). */
+export const seedCachedList = <T>(key: string, data: T[]) => {
+    const entry = ensureEntry(key);
+    entry.data = data;
+    entry.at = Date.now();
+    notify(key);
+};
+
+/** Drop every cached list whose key starts with `prefix`, so the next read fetches fresh. */
+export const invalidateCachedList = (prefix: string) => {
+    for (const [key, entry] of cache) {
+        if (!key.startsWith(prefix)) continue;
+        entry.data = null;
+        entry.inflight = null;
+        notify(key);
+    }
+};
 
 export function useSessionCachedList<T>(
     key: string,
     fetcher: () => Promise<T[]>,
     options: UseSessionCachedListOptions = {},
 ) {
+    const { enabled = true, ttlMs, ...runOptions } = options;
     const [, forceTick] = useState(0);
 
-    // Subscribe to cache updates for this key so mutations elsewhere re-render us.
+    // Subscribe to cache updates for this key so changes elsewhere re-render us.
     useEffect(() => {
         let set = subscribers.get(key);
         if (!set) {
@@ -65,59 +76,38 @@ export function useSessionCachedList<T>(
         };
     }, [key]);
 
-    // Kick off the fetch if needed (cache miss and nothing in flight).
-    useEffect(() => {
+    const load = useCallback(() => {
         const entry = ensureEntry(key);
-        if (entry.data !== null || entry.inflight) return;
-
-        const promise = runAction(() => fetcher(), options)
-            .then((result) => (result ?? []) as unknown[]);
-        entry.inflight = promise;
-        promise
-            .then((data) => {
-                entry.data = data;
-                entry.inflight = null;
-                notify(key);
-            })
-            .catch(() => {
-                entry.inflight = null;
-                notify(key);
-            });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [key]);
-
-    const entry = cache.get(key);
-    const data = (entry?.data as T[] | null) ?? [];
-    const isLoading = !entry?.data && !!entry?.inflight;
-
-    const refetch = useCallback(() => {
-        const entry = ensureEntry(key);
-        entry.data = null;
-        const promise = runAction(() => fetcher(), options)
-            .then((result) => (result ?? []) as unknown[]);
+        const promise = runAction(() => fetcher(), runOptions).then((result) => (result ?? []) as unknown[]);
         entry.inflight = promise;
         notify(key);
         promise
-            .then((next) => {
-                entry.data = next;
-                entry.inflight = null;
-                notify(key);
+            .then((data) => {
+                entry.data = data;
+                entry.at = Date.now();
             })
-            .catch(() => {
+            .finally(() => {
                 entry.inflight = null;
                 notify(key);
             });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [key]);
 
+    // Fetch on a cache miss (or a stale entry) when nothing is already in flight.
+    const entry = cache.get(key);
+    const fresh = isFresh(entry, ttlMs);
+    useEffect(() => {
+        if (!enabled || fresh || cache.get(key)?.inflight) return;
+        load();
+    }, [key, enabled, fresh, load]);
+
+    const refetch = useCallback(() => {
+        ensureEntry(key).data = null;
+        load();
+    }, [key, load]);
+
+    const data = enabled && fresh ? (entry!.data as T[]) : [];
+    const isLoading = enabled && !fresh && !!entry?.inflight;
+
     return { data, isLoading, refetch };
 }
-
-/** Invalidate a cached list. Call from mutation hooks after create/update/delete. */
-export const invalidateSessionCachedList = (key: string) => {
-    const entry = cache.get(key);
-    if (!entry) return;
-    entry.data = null;
-    entry.inflight = null;
-    notify(key);
-};

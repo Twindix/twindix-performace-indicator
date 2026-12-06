@@ -1,5 +1,12 @@
-import { useContext } from "react";
+import { useCallback } from "react";
 
-import { ThemeContext } from "@/contexts";
+import { useAppSelector } from "@/store";
 
-export const useTheme = () => useContext(ThemeContext);
+import { useUserSettings } from "../auth/use-user-settings";
+
+export const useTheme = () => {
+    const isDarkMode = useAppSelector((state) => state.theme.isDarkMode);
+    const { saveUserSettings } = useUserSettings();
+    const onToggleTheme = useCallback(() => saveUserSettings({ dark_mode: !isDarkMode }), [saveUserSettings, isDarkMode]);
+    return { isDarkMode, onToggleTheme };
+};

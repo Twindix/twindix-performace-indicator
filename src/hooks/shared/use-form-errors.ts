@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
-
-export type FieldErrors = Record<string, string[]>;
+import type { FieldErrors } from "@/interfaces";
 
 export const useFormErrors = () => {
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});

@@ -1,13 +1,13 @@
-import type { TaskStatsInterface } from "@/interfaces";
 import { tasksService } from "@/services";
 
-import { useMutationAction } from "../shared";
+import { useQueryAction } from "../shared";
 
-export const useTaskStats = () => {
-    const { mutate, isLoading } = useMutationAction(
-        (sprintId: string): Promise<TaskStatsInterface> => tasksService.statsHandler(sprintId),
-        { silent: true, context: "tasks.stats" },
+/** Task totals and story points for a sprint. */
+export const useTaskStats = (sprintId: string) => {
+    const { data, refetch } = useQueryAction(
+        () => tasksService.statsHandler(sprintId),
+        [sprintId],
+        { enabled: !!sprintId, silent: true, context: "tasks.stats" },
     );
-
-    return { statsHandler: mutate, isLoading };
+    return { stats: data ?? null, refetch };
 };

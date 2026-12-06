@@ -1,40 +1,56 @@
-export interface DashboardSubScoreInterface {
-    score: number;
-    label: string;
-}
+import type { UserBrief } from "@/interfaces/common";
+import type { TaskStatus } from "@/interfaces/tasks";
 
-export interface DashboardActiveBlockerInterface {
+/** A task inside dashboard lists. */
+export interface TaskBriefInterface {
     id: string;
+    task_number: string;
     title: string;
-    severity: string;
-    duration_days: number;
+    status: TaskStatus;
+    dead_time: string | null;
 }
 
-export interface DashboardSummaryInterface {
-    total_tasks: number;
-    active_blockers: number;
-    completed_tasks: number;
+export interface SprintProgressInterface {
+    sprint: { id: string; name: string; status: string; project_id: string; start_date: string; end_date: string };
+    tasks_total: number;
+    tasks_done: number;
+    points_total: number;
+    points_done: number;
+    percent_done: number;
+    time_elapsed_percent: number;
+    days_left: number;
+    at_risk: boolean;
 }
 
-export interface HealthScoreInterface {
-    overall: number;
-    label: string;
-    sub_scores: Record<string, DashboardSubScoreInterface>;
-    summary: DashboardSummaryInterface;
-    active_blockers: DashboardActiveBlockerInterface[];
+interface WeekCountsInterface {
+    this_week: number;
+    previous_week: number;
 }
 
-export interface DashboardMetricsInterface {
-    on_time_delivery_rate: number;
-    task_rejection_rate: number;
-    urgent_alert_count: number;
-    stalled_red_flags: number;
-    total_red_flags: number;
-    total_comments: number;
-    responded_comments: number;
+/** `GET /analytics/dashboard` for admins. */
+export interface TeamDashboardInterface {
+    scope: "team";
+    work_in_progress: { total: number; archive: number; ready: number; in_progress: number };
+    done: WeekCountsInterface;
+    overdue: { count: number; due_soon: number };
+    active_sprints: SprintProgressInterface[];
+    not_done_rate: { days: number; finished: number; not_done: number; rate: number | null };
+    most_overdue_people: { user: UserBrief; overdue: number }[];
+    team_online: { online: number; total: number };
 }
 
-export interface DashboardInterface {
-    health_score: HealthScoreInterface;
-    metrics: DashboardMetricsInterface;
+/** `GET /analytics/dashboard` for members: their own tasks only. */
+export interface MemberDashboardInterface {
+    scope: "me";
+    open_tasks: { total: number; archive: number; ready: number; in_progress: number };
+    next_due: TaskBriefInterface | null;
+    overdue: { count: number; tasks: TaskBriefInterface[] };
+    due_soon: { count: number; tasks: TaskBriefInterface[] };
+    done: WeekCountsInterface;
+    on_time_rate: { days: number; finished_with_dead_time: number; on_time: number; rate: number | null };
+    cycle_time_hours: { days: number; count: number; avg: number | null; median: number | null };
+    sprint_progress: SprintProgressInterface[];
+    requirements_ticked_this_week: number;
 }
+
+export type DashboardInterface = TeamDashboardInterface | MemberDashboardInterface;

@@ -1,3 +1,9 @@
 export { useAuth } from "./use-auth";
-export { usePresence, type PresenceStatus } from "./use-presence";
+export { usePresence } from "./use-presence";
 export { useUpdateMe } from "./use-update-me";
+export { useUserSettings } from "./use-user-settings";
+export { useLoginForm } from "./forms/use-login-form";
+export { useProfileName } from "./use-profile-name";
+export { useHeartbeat } from "./use-heartbeat";
+export { useForgotPasswordForm } from "./forms/use-forgot-password-form";
+export { useResetPasswordForm } from "./forms/use-reset-password-form";

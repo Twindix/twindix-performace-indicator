@@ -2,15 +2,15 @@ import { sprintsConstants } from "@/constants";
 import type { SprintInterface } from "@/interfaces";
 import { sprintsService } from "@/services";
 
-import { useMutationAction } from "../shared";
 import { invalidateProjectSprintsCache } from "../projects/use-project-sprints";
+import { useMutationAction } from "../shared";
 
 export const useActivateSprint = () => {
     const { mutate, isLoading } = useMutationAction(
         async (id: string): Promise<SprintInterface> => {
-            const res = await sprintsService.activateHandler(id);
+            const sprint = await sprintsService.activateHandler(id);
             invalidateProjectSprintsCache();
-            return res.data;
+            return sprint;
         },
         {
             successMessage: sprintsConstants.messages.activateSuccess,
@@ -18,6 +18,5 @@ export const useActivateSprint = () => {
             context: "sprint.activate",
         },
     );
-
     return { activateHandler: mutate, isLoading };
 };

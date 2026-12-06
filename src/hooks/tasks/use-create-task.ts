@@ -1,19 +1,12 @@
 import { tasksConstants } from "@/constants";
-import type { CreateTaskPayloadInterface, TaskInterface } from "@/interfaces";
+import type { CreateTaskPayloadInterface, MutationHookOptions, TaskInterface } from "@/interfaces";
 import { tasksService } from "@/services";
 
-import { useMutationAction, type FieldErrors } from "../shared";
+import { useMutationAction } from "../shared";
 
-export interface UseCreateTaskOptions {
-    onFieldErrors?: (errors: FieldErrors) => void;
-}
-
-export const useCreateTask = ({ onFieldErrors }: UseCreateTaskOptions = {}) => {
+export const useCreateTask = ({ onFieldErrors }: MutationHookOptions = {}) => {
     const { mutate, isLoading } = useMutationAction(
-        async (sprintId: string, payload: CreateTaskPayloadInterface): Promise<TaskInterface> => {
-            const res = await tasksService.createHandler(sprintId, payload);
-            return res.data;
-        },
+        (sprintId: string, payload: CreateTaskPayloadInterface): Promise<TaskInterface> => tasksService.createHandler(sprintId, payload),
         {
             successMessage: tasksConstants.messages.createSuccess,
             errorFallback: tasksConstants.errors.createFailed,

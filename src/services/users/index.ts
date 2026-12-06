@@ -1,39 +1,15 @@
-import { apiClient } from "@/lib/axios";
-import { apisData } from "@/data/apis";
-import type { CreateUserPayloadInterface, UpdateUserPayloadInterface, UserAnalyticsInterface, UserInterface, UserListParamsInterface, UserListResponseInterface, UserLiteInterface } from "@/interfaces";
+import { apisData } from "@/constants";
+import type { CreateUserPayloadInterface, DeactivateUserResultInterface, RoleTier, UpdateUserPayloadInterface, UserInterface, UserListParamsInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
+import { api } from "@/lib/api";
 
 export const usersService = {
-    listHandler: async (params?: UserListParamsInterface): Promise<UserListResponseInterface> => {
-        const res = await apiClient.get<UserListResponseInterface>(apisData.users.list, { params });
-        return res.data;
-    },
-
-    listLiteHandler: async (): Promise<UserLiteInterface[]> => {
-        const res = await apiClient.get<UserLiteInterface[] | { data: UserLiteInterface[] }>(apisData.users.listLite);
-        return Array.isArray(res.data) ? res.data : (res.data.data ?? []);
-    },
-
-    detailHandler: async (id: string): Promise<UserInterface> => {
-        const res = await apiClient.get(apisData.users.detail(id));
-        return res.data.data ?? res.data;
-    },
-
-    analyticsHandler: async (id: string): Promise<UserAnalyticsInterface> => {
-        const res = await apiClient.get(apisData.users.analytics(id));
-        return res.data.data ?? res.data;
-    },
-
-    createHandler: async (payload: CreateUserPayloadInterface): Promise<UserInterface> => {
-        const res = await apiClient.post(apisData.users.create, payload);
-        return res.data.data ?? res.data;
-    },
-
-    updateHandler: async (id: string, payload: UpdateUserPayloadInterface): Promise<UserInterface> => {
-        const res = await apiClient.put(apisData.users.update(id), payload);
-        return res.data.data ?? res.data;
-    },
-
-    deleteHandler: async (id: string): Promise<void> => {
-        await apiClient.delete(apisData.users.delete(id));
-    },
+    listHandler: (params?: UserListParamsInterface) => api.list<UserSummaryInterface>(apisData.users.list, params),
+    listLiteHandler: (params?: { search?: string; per_page?: number }) => api.list<UserLiteInterface>(apisData.users.listLite, params),
+    detailHandler: (id: string) => api.get<UserInterface>(apisData.users.detail(id)),
+    createHandler: (payload: CreateUserPayloadInterface) => api.post<UserInterface>(apisData.users.create, payload),
+    updateHandler: (id: string, payload: UpdateUserPayloadInterface) => api.put<UserInterface>(apisData.users.update(id), payload),
+    changeRoleHandler: (id: string, role_tier: RoleTier) => api.patch<UserInterface>(apisData.users.role(id), { role_tier }),
+    activateHandler: (id: string) => api.patch<UserInterface>(apisData.users.activate(id)),
+    /** Deactivates the user; the backend may ask for confirmation first. */
+    deactivateHandler: (id: string) => api.delete<DeactivateUserResultInterface>(apisData.users.deactivate(id)),
 };

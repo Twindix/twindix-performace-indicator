@@ -3,13 +3,10 @@ import type { UserInterface } from "@/interfaces/common";
 import type { CreateUserPayloadInterface } from "@/interfaces/users";
 import { usersService } from "@/services/users";
 
-import { useMutationAction, type FieldErrors } from "../shared";
+import { useMutationAction } from "../shared";
+import type { MutationHookOptions } from "@/interfaces";
 
-export interface UseUsersCreateOptions {
-    onFieldErrors?: (errors: FieldErrors) => void;
-}
-
-export const useUsersCreate = ({ onFieldErrors }: UseUsersCreateOptions = {}) => {
+export const useUsersCreate = ({ onFieldErrors }: MutationHookOptions = {}) => {
     const { mutate, isLoading } = useMutationAction(
         (payload: CreateUserPayloadInterface): Promise<UserInterface> => usersService.createHandler(payload),
         {

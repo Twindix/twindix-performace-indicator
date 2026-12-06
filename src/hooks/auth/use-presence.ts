@@ -1,53 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback } from "react";
 
-import { AUTH_UNAUTHORIZED_EVENT } from "@/lib/axios";
-import { runAction } from "@/lib/handle-action";
+import type { PresenceStatus } from "@/interfaces";
+import { runAction } from "@/lib/api";
 import { authService } from "@/services";
 
-export type PresenceStatus = "active" | "offline";
+import { useAuth } from "./use-auth";
 
-export const usePresence = (userId: string | undefined, disabled = false) => {
-    const [status, setStatus] = useState<PresenceStatus>("offline");
-    const stoppedRef = useRef(false);
+/** The signed-in user's presence and setting it by hand (PUT /auth/me). Staying online is the heartbeat's job. */
+export const usePresence = () => {
+    const { user, onUpdateUser } = useAuth();
+    const status: PresenceStatus = user?.presence_status === "offline" ? "offline" : "active";
 
-    const updateStatus = (next: PresenceStatus) => {
-        if (!userId || stoppedRef.current || disabled) return;
-        setStatus(next);
-        runAction(() => authService.updateMeHandler({ presence_status: next }), {
-            silent: true,
-            context: "auth.presence",
-        });
-    };
-
-    useEffect(() => {
-        if (!userId || disabled) return;
-        stoppedRef.current = false;
-
-        updateStatus("active");
-
-        const handleVisibilityChange = () => {
-            updateStatus(document.hidden ? "offline" : "active");
-        };
-
-        const handleBeforeUnload = () => {
-            updateStatus("offline");
-        };
-
-        const stop = () => {
-            stoppedRef.current = true;
-        };
-
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-        window.addEventListener("beforeunload", handleBeforeUnload);
-        window.addEventListener(AUTH_UNAUTHORIZED_EVENT, stop);
-
-        return () => {
-            stop();
-            document.removeEventListener("visibilitychange", handleVisibilityChange);
-            window.removeEventListener("beforeunload", handleBeforeUnload);
-            window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, stop);
-        };
-    }, [userId, disabled]);
+    const updateStatus = useCallback(async (next: PresenceStatus) => {
+        onUpdateUser({ presence_status: next });
+        const updated = await runAction(() => authService.updateMeHandler({ presence_status: next }), { silent: true, context: "auth.presence" });
+        if (updated) onUpdateUser(updated);
+    }, [onUpdateUser]);
 
     return { status, updateStatus };
 };

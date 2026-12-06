@@ -1,55 +1,24 @@
-import { useCallback, useEffect, useState } from "react";
-
-import { dashboardConstants } from "@/constants";
-import type { DashboardInterface, DashboardMetricsInterface, HealthScoreInterface } from "@/interfaces";
-import { runAction } from "@/lib/handle-action";
+import { dashboardConstants, MEMBER_DASHBOARD_BOXES, TEAM_DASHBOARD_BOXES } from "@/constants";
+import type { DashboardInterface } from "@/interfaces";
 import { dashboardService } from "@/services";
 
-export const useDashboard = (sprintId: string) => {
-    const [dashboard, setDashboard] = useState<DashboardInterface | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+import { useQueryAction } from "../shared";
 
-    const refetch = useCallback(async () => {
-        if (!sprintId) { setDashboard(null); setIsLoading(false); return; }
-        setIsLoading(true);
-        try {
-            const res = await runAction(() => dashboardService.fullHandler(sprintId), {
-                errorFallback: dashboardConstants.errors.fetchFailed,
-                context: "dashboard.full",
-            });
-            if (res) setDashboard(res);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [sprintId]);
+/** `GET /analytics/dashboard`: the team for admins, the member's own numbers for members (`scope`). */
+export const useDashboard = () => {
+    const { data, isLoading, isError, refetch } = useQueryAction<DashboardInterface>(
+        () => dashboardService.getHandler(),
+        [],
+        { errorFallback: dashboardConstants.errors.fetchFailed, context: "dashboard" },
+    );
 
-    const refetchHealthScore = useCallback(async () => {
-        if (!sprintId) return;
-        const res = await runAction<HealthScoreInterface>(() => dashboardService.healthScoreHandler(sprintId), {
-            silent: true,
-            context: "dashboard.health-score",
-        });
-        if (res) setDashboard((prev) => (prev ? { ...prev, health_score: res } : prev));
-    }, [sprintId]);
+    const isTeam = data?.scope === "team";
+    const boxes = !data
+        ? []
+        : data.scope === "team"
+            ? TEAM_DASHBOARD_BOXES.map((b) => ({ label: b.label, suffix: b.suffix, value: b.value(data) }))
+            : MEMBER_DASHBOARD_BOXES.map((b) => ({ label: b.label, suffix: b.suffix, value: b.value(data) }));
+    const sprints = !data ? [] : data.scope === "team" ? data.active_sprints : data.sprint_progress;
 
-    const refetchMetrics = useCallback(async () => {
-        if (!sprintId) return;
-        const res = await runAction<DashboardMetricsInterface>(() => dashboardService.metricsHandler(sprintId), {
-            silent: true,
-            context: "dashboard.metrics",
-        });
-        if (res) setDashboard((prev) => (prev ? { ...prev, metrics: res } : prev));
-    }, [sprintId]);
-
-    useEffect(() => { refetch(); }, [refetch]);
-
-    return {
-        dashboard,
-        healthScore: dashboard?.health_score ?? null,
-        metrics: dashboard?.metrics ?? null,
-        isLoading,
-        refetch,
-        refetchHealthScore,
-        refetchMetrics,
-    };
+    return { data, isTeam, boxes, sprints, mainSprint: sprints[0] ?? null, isLoading, isError, refetch };
 };

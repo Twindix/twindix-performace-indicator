@@ -1,16 +1,17 @@
+import { Provider } from "react-redux";
 import { RouterProvider } from "react-router-dom";
 
-import { BoundaryErrorClass, IndicatorNetworkError } from "@/components/shared";
-import { ThemeProvider } from "@/providers";
+import { BoundaryErrorClass, ConfirmationHost, IndicatorNetworkError, Toaster } from "@/components";
 import { router } from "@/routes";
-import { Toaster } from "@/ui";
+import { store } from "@/store";
 
 export const App = () => (
     <BoundaryErrorClass>
-        <ThemeProvider>
+        <Provider store={store}>
             <RouterProvider router={router} />
             <Toaster />
+            <ConfirmationHost />
             <IndicatorNetworkError />
-        </ThemeProvider>
+        </Provider>
     </BoundaryErrorClass>
 );

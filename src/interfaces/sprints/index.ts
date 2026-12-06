@@ -1,59 +1,41 @@
-import type { PaginatedResponseInterface } from "@/interfaces/common";
+export type SprintStatus = "planned" | "active" | "on_hold" | "completed" | "archived";
 
-export interface SprintInterface {
-    id: string;
-    name: string;
-    status: string | null;
-    start_date: string;
-    end_date: string;
-    created_at: string;
-    // Inline analytics from list response
-    completion_rate?: number;
-    on_time_rate?: number;
-    open_blockers?: number;
-    tasks_done?: number;
-    tasks_total?: number;
-    story_points_done?: number;
-    story_points_total?: number;
-    // Additional properties expected by the code
-    startDate?: string;
-    endDate?: string;
-    goals?: string[];
-    healthScore?: number;
-}
-
-export type SprintsListResponseInterface = PaginatedResponseInterface<SprintInterface>;
-
-export interface SprintDetailResponseInterface {
-    data: SprintInterface;
-}
-
-export interface SprintSummaryInterface {
+export interface SprintTaskSummaryInterface {
     total_tasks: number;
     completed_tasks: number;
     total_story_points: number;
     total_estimated_hours: number;
-    blocked_count: number;
+}
+
+/** `GET /sprints` row; `GET /sprints/{id}` adds `project_id`, `task_summary` and timestamps. */
+export interface SprintInterface {
+    id: string;
+    name: string;
+    status: SprintStatus;
+    start_date: string;
+    end_date: string;
+    project_id?: string;
+    task_summary?: SprintTaskSummaryInterface;
+    created_at?: string;
+    updated_at?: string;
 }
 
 export interface CreateSprintPayloadInterface {
     name: string;
     start_date: string;
     end_date: string;
+    status?: SprintStatus;
 }
 
-export interface UpdateSprintPayloadInterface {
-    name?: string;
-    start_date?: string;
-    end_date?: string;
+export type UpdateSprintPayloadInterface = Partial<CreateSprintPayloadInterface>;
+
+/** `PATCH /sprints/{id}/complete`: optionally carry unfinished tasks to another open sprint. */
+export interface CompleteSprintPayloadInterface {
+    carry_over_to?: string;
 }
 
-export type {
-    SprintAnalyticsResponseInterface,
-    SprintAnalyticsSummaryInterface,
-    SprintAnalyticsStatsInterface,
-    SprintAnalyticsContributorInterface,
-    SprintAnalyticsBurnChartInterface,
-    SprintAnalyticsDailyThroughputPointInterface,
-    SprintAnalyticsTaskStatusInterface,
-} from "./analytics";
+export interface CompleteSprintResultInterface {
+    sprint: SprintInterface;
+    carried_over: number;
+    closed: number;
+}

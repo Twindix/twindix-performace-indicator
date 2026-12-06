@@ -1,67 +1,40 @@
 import { useCallback } from "react";
 
 import { authConstants } from "@/constants";
-import { commonData } from "@/data";
-import type { UserInterface } from "@/interfaces";
-import { resetAuthState } from "@/lib/axios";
-import { deleteCookieHandler, setCookieHandler } from "@/lib/cookies";
-import { runAction } from "@/lib/handle-action";
+import type { LoginOptions, UserInterface } from "@/interfaces";
+import { runAction } from "@/lib/api";
 import { authService } from "@/services";
-import { useAuthStore } from "@/store/auth";
-
-import { type FieldErrors } from "../shared";
-
-export interface LoginOptions {
-    onFieldErrors?: (errors: FieldErrors) => void;
-}
+import { endSession, setUser, startSession, updateUser, useAppDispatch, useAppSelector } from "@/store";
 
 export const useAuth = () => {
-    const { user, isLoading } = useAuthStore();
+    const dispatch = useAppDispatch();
+    const user = useAppSelector((state) => state.auth.user);
+    const isLoading = useAppSelector((state) => state.auth.isLoading);
 
-    const onLogin = useCallback(
-        async (email: string, password: string, options: LoginOptions = {}): Promise<void> => {
-            await runAction(
-                async () => {
-                    const response = await authService.loginHandler(email, password);
-                    setCookieHandler(commonData.token.tokenKey, response.token);
-                    resetAuthState();
-                    useAuthStore.getState().setUser(response.user);
-                },
-                {
-                    errorFallback: authConstants.errors.loginFailed,
-                    onFieldErrors: options.onFieldErrors,
-                    rethrow: true,
-                    context: "auth.login",
-                    silent: true,
-                },
-            );
-        },
-        [],
-    );
+    /** Sign in; throws so the login form can show the backend's message. */
+    const onLogin = useCallback(async (email: string, password: string, options: LoginOptions = {}): Promise<void> => {
+        await runAction(
+            async () => {
+                const { token, expires_at, user: signedIn } = await authService.loginHandler(email, password);
+                startSession(token, expires_at);
+                dispatch(setUser(signedIn));
+            },
+            { errorFallback: authConstants.errors.loginFailed, onFieldErrors: options.onFieldErrors, rethrow: true, silent: true, context: "auth.login" },
+        );
+    }, [dispatch]);
 
     const onLogout = useCallback(async (): Promise<void> => {
         try {
-            await runAction(() => authService.logoutHandler(), {
-                silent: true,
-                context: "auth.logout",
-            });
+            await runAction(() => authService.logoutHandler(), { silent: true, context: "auth.logout" });
         } finally {
-            deleteCookieHandler(commonData.token.tokenKey);
-            useAuthStore.getState().setUser(null);
+            endSession();
+            dispatch(setUser(null));
         }
-    }, []);
+    }, [dispatch]);
 
     const onUpdateUser = useCallback((updates: Partial<UserInterface>): void => {
-        const current = useAuthStore.getState().user;
-        if (current) useAuthStore.getState().setUser({ ...current, ...updates });
-    }, []);
+        dispatch(updateUser(updates));
+    }, [dispatch]);
 
-    return {
-        user,
-        isLoading,
-        isAuthenticated: !!user,
-        onLogin,
-        onLogout,
-        onUpdateUser,
-    };
+    return { user, isLoading, isAuthenticated: !!user, onLogin, onLogout, onUpdateUser };
 };

@@ -1,6 +1,5 @@
 import { cn } from "@/utils";
-
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+import type { TextareaProps } from "@/interfaces";
 
 export const Textarea = ({ className, ...props }: TextareaProps) => (
     <textarea

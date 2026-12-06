@@ -4,4 +4,7 @@ export { useCreateProject } from "./use-create-project";
 export { useUpdateProject } from "./use-update-project";
 export { useDeleteProject } from "./use-delete-project";
 export { useProjectSprints, seedProjectSprintsCache, invalidateProjectSprintsCache } from "./use-project-sprints";
-export { useProjectAnalytics } from "./use-project-analytics";
+export { useProjectsPage } from "./use-projects-page";
+export { useProjectForm } from "./forms/use-project-form";
+export { useReadOnlyScope } from "./use-read-only-scope";
+export { useRestoreProject } from "./use-restore-project";

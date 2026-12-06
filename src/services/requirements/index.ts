@@ -1,34 +1,12 @@
-import { apisData } from "@/data";
-import type { CreateRequirementPayloadInterface, RequirementInterface, UpdateRequirementPayloadInterface } from "@/interfaces";
-import { apiClient } from "@/lib/axios";
+import { apisData } from "@/constants";
+import type { CreateRequirementPayloadInterface, ListParams, RequirementInterface, UpdateRequirementPayloadInterface } from "@/interfaces";
+import { api } from "@/lib/api";
 
 export const requirementsService = {
-    listHandler: async (taskId: string): Promise<{ data: RequirementInterface[] }> => {
-        const { data } = await apiClient.get<{ data: RequirementInterface[] }>(apisData.requirements.list(taskId));
-        return data;
-    },
-
-    getAllHandler: async (taskId: string): Promise<{ data: RequirementInterface[] }> => {
-        const { data } = await apiClient.get<{ data: RequirementInterface[] }>(apisData.requirements.list(taskId));
-        return data;
-    },
-
-    createHandler: async (taskId: string, payload: CreateRequirementPayloadInterface): Promise<{ data: RequirementInterface }> => {
-        const { data } = await apiClient.post<{ data: RequirementInterface }>(apisData.requirements.create(taskId), payload);
-        return data;
-    },
-
-    updateHandler: async (id: string, payload: UpdateRequirementPayloadInterface): Promise<{ data: RequirementInterface }> => {
-        const { data } = await apiClient.put<{ data: RequirementInterface }>(apisData.requirements.update(id), payload);
-        return data;
-    },
-
-    toggleHandler: async (id: string): Promise<{ data: RequirementInterface }> => {
-        const { data } = await apiClient.patch<{ data: RequirementInterface }>(apisData.requirements.toggle(id));
-        return data;
-    },
-
-    deleteHandler: async (id: string): Promise<void> => {
-        await apiClient.delete(apisData.requirements.delete(id));
-    },
+    listHandler: (taskId: string, params?: ListParams) => api.list<RequirementInterface>(apisData.requirements.list(taskId), params),
+    createHandler: (taskId: string, payload: CreateRequirementPayloadInterface) => api.post<RequirementInterface>(apisData.requirements.create(taskId), payload),
+    updateHandler: (id: string, payload: UpdateRequirementPayloadInterface) => api.put<RequirementInterface>(apisData.requirements.update(id), payload),
+    /** Sets `is_done` (safe on double-click) when given, otherwise flips it. */
+    toggleHandler: (id: string, isDone?: boolean) => api.patch<RequirementInterface>(apisData.requirements.toggle(id), isDone === undefined ? {} : { is_done: isDone }),
+    deleteHandler: (id: string) => api.delete<null>(apisData.requirements.delete(id)),
 };

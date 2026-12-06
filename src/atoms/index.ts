@@ -1,13 +1,14 @@
 export { Button } from "./button";
 export { Logo } from "./logo";
 export { Badge } from "./badge";
-export { Card, CardHeader, CardTitle, CardDescription, CardContent } from "./card";
+export { Card, CardHeader, CardTitle, CardContent } from "./card";
 export { Input } from "./input";
 export { Label } from "./label";
 export { Skeleton } from "./skeleton";
 export { Textarea } from "./textarea";
-export type { TextareaProps } from "./textarea";
 export { DatePicker } from "./date-picker";
-export { TimePicker } from "./time-picker";
 export { DateTimePicker } from "./date-time-picker";
-export { Combobox } from "./combobox";
+export { Switch } from "./switch";
+export { InfoItem } from "./info-item";
+export { DateRange } from "./date-range";
+export { PasswordInput } from "./password-input";

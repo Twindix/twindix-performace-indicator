@@ -1,15 +1,20 @@
-import { Heart } from "lucide-react";
 import { Outlet } from "react-router-dom";
 
-import { InitLoader, Sidebar, Topbar } from "@/components/shared";
-import { t, useAppInit, useSettings } from "@/hooks";
-import { useSidebarStore } from "@/store";
+import { InitLoader } from "@/components";
+import { useAppInit, useHeartbeat, useSettings } from "@/hooks";
+import { useAppSelector } from "@/store";
 import { cn } from "@/utils";
 
+import { PageHeaderSlot } from "./page-header";
+import { Sidebar } from "./sidebar";
+import { Topbar } from "./topbar";
+import { AppFooter } from "./app-footer";
+
 export const DashboardLayout = () => {
-    const isOpen = useSidebarStore((s) => s.isOpen);
+    const isOpen = useAppSelector((state) => state.sidebar.isOpen);
     const [settings] = useSettings();
     const { isReady } = useAppInit();
+    useHeartbeat(true);
 
     if (!isReady) return <InitLoader />;
 
@@ -19,23 +24,10 @@ export const DashboardLayout = () => {
             <div className={cn("transition-all duration-300 flex-1 flex flex-col", isOpen ? "ms-[var(--spacing-sidebar)]" : "ms-16", "max-lg:ms-0")}>
                 <Topbar />
                 <main className={cn("flex-1 flex flex-col transition-all", settings.compactView ? "p-2 sm:p-3" : "p-3 sm:p-6")}>
+                    <PageHeaderSlot />
                     <Outlet />
                 </main>
-                <footer className="border-t border-border py-4 px-6">
-                    <p className="text-center text-sm text-text-muted flex items-center justify-center gap-1.5 group">
-                        {t("Developed with")}
-                        <Heart className="h-4 w-4 text-error animate-[heartbeat_1.5s_ease-in-out_infinite] group-hover:scale-125 transition-transform" />
-                        {t("by")}
-                        <a
-                            href="https://hawary.dev"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-primary hover:text-primary-dark transition-colors duration-200 hover:underline underline-offset-2"
-                        >
-                            Mohamed Elhawary
-                        </a>
-                    </p>
-                </footer>
+                <AppFooter className="border-t border-border py-4 px-6" />
             </div>
         </div>
     );

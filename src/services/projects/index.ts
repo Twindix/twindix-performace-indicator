@@ -1,63 +1,15 @@
-import { apisData } from "@/data";
-import type {
-    CreateProjectPayloadInterface,
-    ProjectAnalyticsResponseInterface,
-    ProjectInterface,
-    ProjectLiteInterface,
-    ProjectsListFiltersInterface,
-    ProjectsListResponseInterface,
-    SprintInterface,
-    UpdateProjectPayloadInterface,
-} from "@/interfaces";
-import { apiClient } from "@/lib/axios";
-
-const unwrap = <T,>(payload: unknown): T => {
-    if (payload && typeof payload === "object" && "data" in (payload as Record<string, unknown>)) {
-        return (payload as { data: T }).data;
-    }
-    return payload as T;
-};
+import { apisData } from "@/constants";
+import type { CreateProjectPayloadInterface, ListParams, ProjectInterface, ProjectLiteInterface, ProjectsListFiltersInterface, SprintInterface, UpdateProjectPayloadInterface } from "@/interfaces";
+import { api } from "@/lib/api";
 
 export const projectsService = {
-    listHandler: async (params?: ProjectsListFiltersInterface): Promise<ProjectsListResponseInterface> => {
-        const res = await apiClient.get<ProjectsListResponseInterface>(apisData.projects.list, { params });
-        return res.data;
-    },
-
-    listLiteHandler: async (): Promise<ProjectLiteInterface[]> => {
-        const res = await apiClient.get<ProjectLiteInterface[] | { data: ProjectLiteInterface[] }>(apisData.projects.listLite);
-        return Array.isArray(res.data) ? res.data : (res.data.data ?? []);
-    },
-
-    detailHandler: async (id: string): Promise<ProjectInterface> => {
-        const res = await apiClient.get(apisData.projects.detail(id));
-        return unwrap<ProjectInterface>(res.data);
-    },
-
-    createHandler: async (payload: CreateProjectPayloadInterface): Promise<ProjectInterface> => {
-        const res = await apiClient.post(apisData.projects.create, payload);
-        return unwrap<ProjectInterface>(res.data);
-    },
-
-    updateHandler: async (id: string, payload: UpdateProjectPayloadInterface): Promise<ProjectInterface> => {
-        const res = await apiClient.put(apisData.projects.update(id), payload);
-        return unwrap<ProjectInterface>(res.data);
-    },
-
-    deleteHandler: async (id: string): Promise<void> => {
-        await apiClient.delete(apisData.projects.delete(id));
-    },
-
-    sprintsHandler: async (id: string): Promise<SprintInterface[]> => {
-        if (!id) {
-            throw new Error('Project ID is required');
-        }
-        const res = await apiClient.get(apisData.projects.sprints(id));
-        return unwrap<SprintInterface[]>(res.data);
-    },
-
-    analyticsHandler: async (id: string): Promise<ProjectAnalyticsResponseInterface> => {
-        const res = await apiClient.get(apisData.projects.analytics(id));
-        return unwrap<ProjectAnalyticsResponseInterface>(res.data);
-    },
+    listHandler: (params?: ProjectsListFiltersInterface) => api.list<ProjectInterface>(apisData.projects.list, params),
+    listLiteHandler: (params?: ListParams) => api.list<ProjectLiteInterface>(apisData.projects.listLite, params),
+    detailHandler: (id: string) => api.get<ProjectInterface>(apisData.projects.detail(id)),
+    createHandler: (payload: CreateProjectPayloadInterface) => api.post<ProjectInterface>(apisData.projects.create, payload),
+    updateHandler: (id: string, payload: UpdateProjectPayloadInterface) => api.put<ProjectInterface>(apisData.projects.update(id), payload),
+    /** Hides the project and everything in it; the backend may ask for confirmation first. */
+    deleteHandler: (id: string) => api.delete<null>(apisData.projects.delete(id)),
+    restoreHandler: (id: string) => api.patch<ProjectInterface>(apisData.projects.restore(id)),
+    sprintsHandler: (id: string, params?: ListParams) => api.list<SprintInterface>(apisData.projects.sprints(id), params),
 };

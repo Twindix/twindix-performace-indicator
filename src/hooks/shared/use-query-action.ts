@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { runAction, type RunActionOptions } from "@/lib/handle-action";
-
-export interface UseQueryActionOptions<T> extends RunActionOptions {
-    enabled?: boolean;
-    initialData?: T;
-}
+import { runAction } from "@/lib/api";
+import type { UseQueryActionOptions } from "@/interfaces";
 
 export const useQueryAction = <T>(
     fn: () => Promise<T>,
@@ -15,6 +11,7 @@ export const useQueryAction = <T>(
     const { enabled = true, initialData, ...runOptions } = options;
     const [data, setData] = useState<T | undefined>(initialData);
     const [isLoading, setIsLoading] = useState(enabled);
+    const [isError, setIsError] = useState(false);
     const fnRef = useRef(fn);
     fnRef.current = fn;
 
@@ -26,6 +23,7 @@ export const useQueryAction = <T>(
         setIsLoading(true);
         try {
             const result = await runAction(() => fnRef.current(), runOptions);
+            setIsError(result === null);
             if (result !== null) setData(result);
             return result;
         } finally {
@@ -39,5 +37,5 @@ export const useQueryAction = <T>(
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, deps);
 
-    return { data, isLoading, refetch, setData };
+    return { data, isLoading, isError, refetch, setData };
 };

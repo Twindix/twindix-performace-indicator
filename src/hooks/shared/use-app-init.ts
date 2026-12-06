@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import { MAX_PER_PAGE } from "@/constants";
 import type { ProjectInterface, SprintInterface } from "@/interfaces";
 import { projectsService } from "@/services";
-import { useProjectStore, useSprintStore } from "@/store";
+import { setActiveProject, setActiveSprint, useAppDispatch, useAppSelector } from "@/store";
+
+import { pickSprintId } from "@/lib/sprints";
 
 import { seedProjectSprintsCache } from "../projects/use-project-sprints";
 
@@ -18,13 +21,18 @@ import { seedProjectSprintsCache } from "../projects/use-project-sprints";
  * Returns { isReady } — `false` until the resolver finishes (use it to gate
  * the dashboard with a loader).
  */
+/** All of a project's sprints (one page of the maximum size); none if the request fails. */
+const loadAllSprints = (projectId: string): Promise<SprintInterface[]> =>
+    projectsService.sprintsHandler(projectId, { per_page: MAX_PER_PAGE }).then((page) => page.data).catch(() => []);
+
 export const useAppInit = () => {
     const [isReady, setIsReady] = useState(false);
 
-    const activeProjectId = useProjectStore((s) => s.activeProjectId);
-    const onSetActiveProject = useProjectStore((s) => s.onSetActiveProject);
-    const activeSprintId = useSprintStore((s) => s.activeSprintId);
-    const onSetActiveSprint = useSprintStore((s) => s.onSetActiveSprint);
+    const dispatch = useAppDispatch();
+    const activeProjectId = useAppSelector((state) => state.project.activeProjectId);
+    const onSetActiveProject = useCallback((id: string) => dispatch(setActiveProject(id)), [dispatch]);
+    const activeSprintId = useAppSelector((state) => state.sprint.activeSprintId);
+    const onSetActiveSprint = useCallback((id: string) => dispatch(setActiveSprint(id)), [dispatch]);
 
     useEffect(() => {
         // Fast path: localStorage already has both — trust it and skip the resolver entirely.
@@ -38,10 +46,9 @@ export const useAppInit = () => {
         const resolve = async () => {
             try {
                 // 1. Fetch active projects to scan.
-                const res = await projectsService.listHandler({ page: 1, per_page: 100 });
+                const res = await projectsService.listHandler({ status: "active", per_page: MAX_PER_PAGE });
                 if (cancelled) return;
-                const projects: ProjectInterface[] = res.data ?? [];
-                const activeProjects = projects.filter((p) => p.status === "active");
+                const activeProjects: ProjectInterface[] = res.data;
 
                 // 2. Pick a project: keep persisted (if still active), else first active with active sprints.
                 let chosen: ProjectInterface | undefined;
@@ -53,7 +60,7 @@ export const useAppInit = () => {
 
                 if (!chosen && activeProjects.length > 0) {
                     const sprintsByProject = await Promise.all(
-                        activeProjects.map((p) => projectsService.sprintsHandler(p.id).catch(() => [])),
+                        activeProjects.map((p) => loadAllSprints(p.id)),
                     );
                     if (cancelled) return;
                     // "Has sprints" means has at least one ACTIVE sprint — a project full of
@@ -70,7 +77,7 @@ export const useAppInit = () => {
                     if (chosen.id !== activeProjectId) onSetActiveProject(chosen.id);
 
                     // Only fetch sprints if we don't already have them from step 2.
-                    const sprints = sprintsForChosen ?? (await projectsService.sprintsHandler(chosen.id).catch(() => []));
+                    const sprints = sprintsForChosen ?? (await loadAllSprints(chosen.id));
                     if (cancelled) return;
 
                     // Seed the topbar's sprints cache so it doesn't fetch the same list again.
@@ -78,13 +85,8 @@ export const useAppInit = () => {
 
                     const activeSprints = sprints.filter((s) => s.status === "active");
 
-                    if (activeSprintId && activeSprints.some((s) => s.id === activeSprintId)) {
-                        // Persisted sprint still valid in this project — keep it.
-                    } else if (activeSprints.length > 0) {
-                        onSetActiveSprint(activeSprints[0].id);
-                    } else if (activeSprintId) {
-                        onSetActiveSprint("");
-                    }
+                    const nextSprintId = pickSprintId(activeSprints, activeSprintId);
+                    if (nextSprintId !== activeSprintId) onSetActiveSprint(nextSprintId);
                 } else {
                     if (activeProjectId) onSetActiveProject("");
                     if (activeSprintId) onSetActiveSprint("");

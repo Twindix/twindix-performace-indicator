@@ -1,20 +1,16 @@
 import { sprintsConstants } from "@/constants";
-import type { SprintInterface, UpdateSprintPayloadInterface } from "@/interfaces";
+import type { MutationHookOptions, SprintInterface, UpdateSprintPayloadInterface } from "@/interfaces";
 import { sprintsService } from "@/services";
 
-import { useMutationAction, type FieldErrors } from "../shared";
 import { invalidateProjectSprintsCache } from "../projects/use-project-sprints";
+import { useMutationAction } from "../shared";
 
-export interface UseUpdateSprintOptions {
-    onFieldErrors?: (errors: FieldErrors) => void;
-}
-
-export const useUpdateSprint = ({ onFieldErrors }: UseUpdateSprintOptions = {}) => {
+export const useUpdateSprint = ({ onFieldErrors }: MutationHookOptions = {}) => {
     const { mutate, isLoading } = useMutationAction(
         async (id: string, payload: UpdateSprintPayloadInterface): Promise<SprintInterface> => {
-            const res = await sprintsService.updateHandler(id, payload);
+            const sprint = await sprintsService.updateHandler(id, payload);
             invalidateProjectSprintsCache();
-            return res.data;
+            return sprint;
         },
         {
             successMessage: sprintsConstants.messages.updateSuccess,
@@ -23,6 +19,5 @@ export const useUpdateSprint = ({ onFieldErrors }: UseUpdateSprintOptions = {}) 
             context: "sprint.update",
         },
     );
-
     return { updateHandler: mutate, isLoading };
 };

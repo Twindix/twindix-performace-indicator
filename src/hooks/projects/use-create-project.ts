@@ -1,10 +1,10 @@
 import { projectsConstants } from "@/constants";
-import type { CreateProjectPayloadInterface, ProjectInterface } from "@/interfaces";
+import type { CreateProjectPayloadInterface, MutationHookOptions, ProjectInterface } from "@/interfaces";
 import { projectsService } from "@/services";
 
-import { useMutationAction, type FieldErrors } from "../shared";
+import { useMutationAction } from "../shared";
 
-export const useCreateProject = ({ onFieldErrors }: { onFieldErrors?: (e: FieldErrors) => void } = {}) => {
+export const useCreateProject = ({ onFieldErrors }: MutationHookOptions = {}) => {
     const { mutate, isLoading } = useMutationAction(
         async (payload: CreateProjectPayloadInterface): Promise<ProjectInterface> => projectsService.createHandler(payload),
         {

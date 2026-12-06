@@ -1,19 +1,12 @@
 import { requirementsConstants } from "@/constants/requirements";
-import type { UpdateRequirementPayloadInterface, RequirementInterface } from "@/interfaces";
+import type { MutationHookOptions, RequirementInterface, UpdateRequirementPayloadInterface } from "@/interfaces";
 import { requirementsService } from "@/services";
 
-import { useMutationAction, type FieldErrors } from "../shared";
+import { useMutationAction } from "../shared";
 
-export interface UseUpdateRequirementOptions {
-    onFieldErrors?: (errors: FieldErrors) => void;
-}
-
-export const useUpdateRequirement = ({ onFieldErrors }: UseUpdateRequirementOptions = {}) => {
+export const useUpdateRequirement = ({ onFieldErrors }: MutationHookOptions = {}) => {
     const { mutate, isLoading } = useMutationAction(
-        async (id: string, payload: UpdateRequirementPayloadInterface): Promise<RequirementInterface> => {
-            const res = await requirementsService.updateHandler(id, payload);
-            return res.data;
-        },
+        (id: string, payload: UpdateRequirementPayloadInterface): Promise<RequirementInterface> => requirementsService.updateHandler(id, payload),
         {
             successMessage: requirementsConstants.messages.updateSuccess,
             errorFallback: requirementsConstants.errors.updateFailed,
