@@ -3,6 +3,7 @@ export const authConstants = {
     messages: {
         resetLinkSent: "If this email has an account, a reset link is on its way.",
         passwordReset: "Your password was changed. Sign in with the new one.",
+        passwordChanged: "Password changed. Your other devices were signed out.",
     },
     /** Shown in the demo credentials box on the login page. */
     demoPassword: "password",
@@ -11,6 +12,7 @@ export const authConstants = {
         updateMeFailed: "Failed to update your profile.",
         forgotFailed: "Could not send the reset link.",
         resetFailed: "Could not reset the password.",
+        changePasswordFailed: "Could not change the password.",
     },
 };
 

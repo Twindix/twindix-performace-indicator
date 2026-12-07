@@ -7,3 +7,4 @@ export { useProfileName } from "./use-profile-name";
 export { useHeartbeat } from "./use-heartbeat";
 export { useForgotPasswordForm } from "./forms/use-forgot-password-form";
 export { useResetPasswordForm } from "./forms/use-reset-password-form";
+export { useChangePasswordForm } from "./forms/use-change-password-form";

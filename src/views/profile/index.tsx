@@ -4,14 +4,16 @@ import { Button, Card, CardContent, InfoItem } from "@/atoms";
 import { InlineInput, UserAvatar } from "@/components";
 import { PageHeader } from "@/layouts";
 import { ProfileSkeleton } from "@/components/skeletons";
+import { ChangePasswordCard } from "@/components/modules/auth";
 import { buttonsConstants } from "@/constants";
-import { t, useAuth, usePermissions, useProfileName } from "@/hooks";
+import { t, useAuth, useChangePasswordForm, usePermissions, useProfileName } from "@/hooks";
 import { formatMonthYear } from "@/utils";
 
 export const ProfileView = () => {
     const { user } = useAuth();
     const canEditProfile = usePermissions().auth.editProfile();
     const nameEdit = useProfileName();
+    const passwordForm = useChangePasswordForm();
 
     if (!user) return <ProfileSkeleton />;
 
@@ -47,6 +49,10 @@ export const ProfileView = () => {
                         </div>
                     </CardContent>
                 </Card>
+
+                <div className="lg:col-span-2">
+                    <ChangePasswordCard form={passwordForm} />
+                </div>
             </div>
         </div>
     );

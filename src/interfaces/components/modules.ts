@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { useAddTaskForm, useAnalysisPage, useProjectForm, useProjectMembers, useSprintForm, useSprintMembers, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
+import type { useAddTaskForm, useAnalysisPage, useChangePasswordForm, useProjectForm, useProjectMembers, useSprintForm, useSprintMembers, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
 import type { AnalysisBySection, AnalysisSection, ProjectInterface, RoleTier, SprintInterface, TaskEventInterface, TaskInterface, TaskStatus, UserInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
 
 /* from components/modules/projects/project-card.tsx */
@@ -172,4 +172,9 @@ export interface SprintMembersModalProps {
     sprint: SprintInterface | null;
     onClose: () => void;
     members: ReturnType<typeof useSprintMembers>;
+}
+
+/* from components/modules/auth/change-password-card.tsx */
+export interface ChangePasswordCardProps {
+    form: ReturnType<typeof useChangePasswordForm>;
 }
