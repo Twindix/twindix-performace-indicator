@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { useAddTaskForm, useAnalysisPage, useProjectForm, useProjectMembers, useSprintForm, useSprintMembers, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
-import type { AnalysisBySection, AnalysisSection, ProjectInterface, RoleTier, SprintInterface, TaskEventInterface, TaskInterface, UserInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
+import type { AnalysisBySection, AnalysisSection, ProjectInterface, RoleTier, SprintInterface, TaskEventInterface, TaskInterface, TaskStatus, UserInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
 
 /* from components/modules/projects/project-card.tsx */
 export interface ProjectCardProps {
@@ -36,6 +36,9 @@ export interface SprintCardProps {
 export interface TaskBoardProps {
     tasks: TaskInterface[];
     onSelect: (task: TaskInterface) => void;
+    /** Asks to move every task in the `from` column to `to`. */
+    onMoveAll: (from: TaskStatus, to: TaskStatus) => void;
+    isMovingAll: boolean;
 }
 
 export interface TaskCardProps {

@@ -1,11 +1,12 @@
 import { ClipboardList } from "lucide-react";
 
 import { Button } from "@/atoms";
-import { Alert, EmptyState, QueryBoundary } from "@/components";
+import { Alert, ConfirmModal, EmptyState, QueryBoundary } from "@/components";
 import { PageHeader } from "@/layouts";
 import { AddTaskModal, TaskDetailModal, TaskBoard, TaskFilters } from "@/components/modules/tasks";
 import { TasksSkeleton } from "@/components/skeletons";
 import { buttonsConstants } from "@/constants";
+import { getTaskStatusMeta } from "@/lib/tasks";
 import { t, useAddTaskForm, useTaskDetail, useTasksPage } from "@/hooks";
 
 export const TasksView = () => {
@@ -59,11 +60,27 @@ export const TasksView = () => {
                     />
                 )}
             >
-                <TaskBoard tasks={page.tasks} onSelect={page.openTask} />
+                <TaskBoard tasks={page.tasks} onSelect={page.openTask} onMoveAll={page.askMoveAll} isMovingAll={page.isMovingAll} />
             </QueryBoundary>
 
             <TaskDetailModal task={page.selectedTask} onClose={page.closeTask} detail={detail} />
             <AddTaskModal open={page.isAddOpen} onClose={page.closeAdd} members={page.users} form={addForm} />
+
+            <ConfirmModal
+                open={!!page.bulkMove}
+                onOpenChange={(open) => { if (!open) page.cancelMoveAll(); }}
+                title={t("Move all tasks")}
+                confirmLabel={t("Move")}
+                onConfirm={page.confirmMoveAll}
+                isLoading={page.isMovingAll}
+            >
+                {page.bulkMove && (
+                    <>
+                        {t("Move every task you can from")} <strong className="text-text-dark">{t(getTaskStatusMeta(page.bulkMove.from).label)}</strong> {t("to")} <strong className="text-text-dark">{t(getTaskStatusMeta(page.bulkMove.to).label)}</strong>?{" "}
+                        {t("Tasks you aren't assigned to, or that can't move yet, stay where they are.")}
+                    </>
+                )}
+            </ConfirmModal>
         </div>
     );
 };

@@ -1,3 +1,5 @@
+import { Archive, CheckCheck, CircleDot, Play, XCircle, type LucideIcon } from "lucide-react";
+
 import { TaskPriority } from "@/enums";
 import type { AddTaskFormState, TaskBlockedReason, TaskStatus } from "@/interfaces";
 
@@ -53,6 +55,7 @@ export const tasksConstants = {
         deleteFailed: "Failed to delete task.",
         createRequirementsFailed: "Task created, but some requirements failed to save.",
         moveFailed: "Failed to move the task.",
+        moveAllFailed: "Failed to move the tasks.",
         historyFailed: "Failed to load the task history.",
     },
     messages: {
@@ -60,6 +63,9 @@ export const tasksConstants = {
         updateSuccess: "Task updated.",
         deleteSuccess: "Task deleted.",
         movedSuccess: "Task moved to the other sprint.",
+        moveAllMoved: "Tasks moved",
+        moveAllNoneMoved: "No tasks could be moved",
+        moveAllSkipped: "Left where they were",
         requirementsBeforeDone: "Tick every requirement before marking the task done.",
         notRunning: "A task moves to ready or in progress only while its project and its sprint are both active.",
     },
@@ -98,4 +104,13 @@ export const TASK_EVENT_REASONS: Record<string, string> = {
 export const TASK_BLOCKED_REASONS: Record<TaskBlockedReason, string> = {
     project_not_active: "Activate the project before starting work on its tasks.",
     sprint_not_active: "Activate the sprint before starting work on its tasks.",
+};
+
+/** The icon for moving tasks to each status (the board's "move all" buttons). */
+export const TASK_STATUS_ICONS: Record<TaskStatus, LucideIcon> = {
+    archive: Archive,
+    ready: CircleDot,
+    in_progress: Play,
+    done: CheckCheck,
+    not_done: XCircle,
 };

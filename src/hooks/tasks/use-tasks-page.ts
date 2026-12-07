@@ -10,6 +10,7 @@ import { useReadOnlyScope } from "../projects/use-read-only-scope";
 import { useDebounce, useFilters, useTarget } from "../shared";
 import { useUsersListLite } from "../users";
 import { useGetTask } from "./use-get-task";
+import { useMoveAllTasks } from "./use-move-all-tasks";
 import { useTaskStats } from "./use-task-stats";
 import { useTasksList } from "./use-tasks-list";
 import { useUpdateTaskStatus } from "./use-update-task-status";
@@ -33,6 +34,8 @@ export const useTasksPage = () => {
 
     const selected = useTarget<TaskInterface>();
     const addModal = useTarget<true>();
+    const bulkMove = useTarget<{ from: TaskStatus; to: TaskStatus }>();
+    const { moveAllHandler, isLoading: isMovingAll } = useMoveAllTasks();
     const { patchTaskLocal } = list;
 
     /** Reload one task from the server and update both the list and the open modal. */
@@ -85,6 +88,14 @@ export const useTasksPage = () => {
         if (selected.target?.id === id) selected.open(merged);
     }, [list.tasks, patchTaskLocal, selected]);
 
+    /** Moves every task in the confirmed column that the user may move, then reloads the board. */
+    const confirmMoveAll = async () => {
+        const move = bulkMove.target;
+        bulkMove.close();
+        if (!move || !activeSprintId) return;
+        if (await moveAllHandler(activeSprintId, move.from, move.to)) list.refetch();
+    };
+
     const clearFilters = () => { filters.reset(); setSearch(""); };
     const isFiltered = filters.isFiltered || !!search;
 
@@ -114,6 +125,11 @@ export const useTasksPage = () => {
         isAddOpen: addModal.isOpen,
         openAdd: () => addModal.open(true),
         closeAdd: addModal.close,
+        bulkMove: bulkMove.target,
+        askMoveAll: (from: TaskStatus, to: TaskStatus) => bulkMove.open({ from, to }),
+        cancelMoveAll: bulkMove.close,
+        confirmMoveAll,
+        isMovingAll,
         canCreate,
         isReadOnly,
     };

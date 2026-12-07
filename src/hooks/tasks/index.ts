@@ -10,3 +10,4 @@ export { useTaskDetail } from "./use-task-detail";
 export { useAddTaskForm } from "./forms/use-add-task-form";
 export { useMoveTaskToSprint } from "./use-move-task-to-sprint";
 export { useTaskHistory } from "./use-task-history";
+export { useMoveAllTasks } from "./use-move-all-tasks";

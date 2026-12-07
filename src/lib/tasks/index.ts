@@ -29,3 +29,9 @@ export const getTaskBlockedMessage = (task: TaskInterface): string | null => {
     if (!task.blocked || (task.status !== "archive" && task.status !== "ready")) return null;
     return task.blocked_reason ? TASK_BLOCKED_REASONS[task.blocked_reason] : tasksConstants.messages.notRunning;
 };
+
+/** The statuses a column's tasks can be moved to all at once: every move at least one of them allows, in flow order. */
+export const getColumnMoveTargets = (columnTasks: TaskInterface[]): TaskStatus[] => {
+    const allowed = new Set(columnTasks.flatMap((task) => task.allowed_statuses ?? []));
+    return TASK_STATUSES.map((s) => s.status).filter((s) => allowed.has(s));
+};

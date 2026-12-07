@@ -55,6 +55,7 @@ export const apisData = {
         detail: (id: string) => `/tasks/${id}`,
         update: (id: string) => `/tasks/${id}`,
         updateStatus: (id: string) => `/tasks/${id}/status`,
+        moveAll: (sprintId: string) => `/sprints/${sprintId}/tasks/status`,
         moveSprint: (id: string) => `/tasks/${id}/sprint`,
         history: (id: string) => `/tasks/${id}/history`,
         delete: (id: string) => `/tasks/${id}`,

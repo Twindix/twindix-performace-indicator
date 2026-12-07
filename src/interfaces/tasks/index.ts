@@ -110,3 +110,10 @@ export interface UpdateRequirementPayloadInterface {
     content?: string;
     sort_order?: number;
 }
+
+/** `PATCH /sprints/{id}/tasks/status`: tasks that moved, and the ones left where they were and why. */
+export interface MoveAllTasksResultInterface {
+    moved: number;
+    moved_ids: string[];
+    skipped: { task_id: string; task_number: string; error_code: string; message: string }[];
+}
