@@ -69,8 +69,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Dark": { en: "Dark", ar: "داكن" },
     "English": { en: "English", ar: "الإنجليزية" },
     "Arabic": { en: "Arabic", ar: "العربية" },
-    "Developed with": { en: "Developed with", ar: "طُوّر بـ" },
-    "by": { en: "by", ar: "بواسطة" },
 
     // Status
     "Healthy": { en: "Healthy", ar: "سليم" },

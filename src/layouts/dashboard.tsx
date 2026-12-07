@@ -8,7 +8,6 @@ import { cn } from "@/utils";
 import { PageHeaderSlot } from "./page-header";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
-import { AppFooter } from "./app-footer";
 
 export const DashboardLayout = () => {
     const isOpen = useAppSelector((state) => state.sidebar.isOpen);
@@ -27,7 +26,6 @@ export const DashboardLayout = () => {
                     <PageHeaderSlot />
                     <Outlet />
                 </main>
-                <AppFooter className="border-t border-border py-4 px-6" />
             </div>
         </div>
     );

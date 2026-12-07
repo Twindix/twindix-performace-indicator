@@ -6,7 +6,6 @@ import { AUTH_PAGE_SUBTITLES } from "@/constants";
 import { LogoSizeEnum } from "@/enums";
 import { t, useSettings } from "@/hooks";
 
-import { AppFooter } from "./app-footer";
 
 /** Shell of the signed-out pages: language/theme switches, the branded card, and the footer. The page fills the card. */
 export const AuthLayout = () => {
@@ -32,7 +31,6 @@ export const AuthLayout = () => {
                     </Card>
                 </div>
             </div>
-            <AppFooter className="py-4" />
         </div>
     );
 };
