@@ -1,12 +1,11 @@
 import { DataTable, MetricBox, UserAvatar } from "@/components";
-import { TASK_STATUSES } from "@/constants";
+import { analysisValueLabel } from "@/lib/analysis";
 import { t } from "@/hooks";
 import type { AnalysisSectionProps } from "@/interfaces";
 import { formatDateTime, formatNumber } from "@/utils";
 
 import { AnalysisPanel } from "./analysis-panel";
 
-const statusLabel = (status: string) => TASK_STATUSES.find((s) => s.status === status)?.label ?? status;
 
 export const FlowSection = ({ data }: AnalysisSectionProps<"flow">) => (
     <div className="space-y-4">
@@ -36,7 +35,7 @@ export const FlowSection = ({ data }: AnalysisSectionProps<"flow">) => (
                     rowKey={([status]) => status}
                     emptyLabel={t("No data yet")}
                     columns={[
-                        { header: t("Status"), cell: ([status]) => t(statusLabel(status)) },
+                        { header: t("Status"), cell: ([status]) => t(analysisValueLabel(status)) },
                         { header: t("Tasks"), cell: ([, s]) => s.tasks, align: "end" },
                         { header: t("Avg"), cell: ([, s]) => formatNumber(s.avg, "h"), align: "end" },
                         { header: t("Median"), cell: ([, s]) => formatNumber(s.median, "h"), align: "end" },
@@ -51,7 +50,7 @@ export const FlowSection = ({ data }: AnalysisSectionProps<"flow">) => (
                 emptyLabel={t("No open tasks")}
                 columns={[
                     { header: t("Task"), cell: (r) => <span>{r.task.task_number} · {r.task.title}</span> },
-                    { header: t("Status"), cell: (r) => t(statusLabel(r.task.status)) },
+                    { header: t("Status"), cell: (r) => t(analysisValueLabel(r.task.status)) },
                     { header: t("Assignee"), cell: (r) => r.assignee?.full_name ?? t("Unassigned") },
                     { header: t("In status since"), cell: (r) => formatDateTime(r.in_status_since) },
                     { header: t("Hours"), cell: (r) => formatNumber(r.hours_in_status, "h"), align: "end" },

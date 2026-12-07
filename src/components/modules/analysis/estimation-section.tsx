@@ -1,6 +1,7 @@
 import { DataTable, MetricBox } from "@/components";
 import { t } from "@/hooks";
 import type { AnalysisSectionProps, EstimationRowInterface } from "@/interfaces";
+import { analysisValueLabel } from "@/lib/analysis";
 import { formatNumber } from "@/utils";
 
 import { AnalysisPanel } from "./analysis-panel";
@@ -26,7 +27,7 @@ export const EstimationSection = ({ data }: AnalysisSectionProps<"estimation">) 
                 <DataTable rows={data.by_member} rowKey={(r) => r.user.id} emptyLabel={t("No finished tasks in this range")} columns={estimationColumns<(typeof data.by_member)[number]>({ header: t("Person"), cell: (r) => r.user.full_name })} />
             </AnalysisPanel>
             <AnalysisPanel title={t("By type")}>
-                <DataTable rows={Object.entries(data.by_type).map(([type, row]) => ({ type, ...row }))} rowKey={(r) => r.type} emptyLabel={t("No finished tasks in this range")} columns={estimationColumns<EstimationRowInterface & { type: string }>({ header: t("Type"), cell: (r) => r.type })} />
+                <DataTable rows={Object.entries(data.by_type).map(([type, row]) => ({ type, ...row }))} rowKey={(r) => r.type} emptyLabel={t("No finished tasks in this range")} columns={estimationColumns<EstimationRowInterface & { type: string }>({ header: t("Type"), cell: (r) => t(analysisValueLabel(r.type)) })} />
             </AnalysisPanel>
         </div>
     </div>

@@ -3,11 +3,12 @@ import { ArrowDown, ArrowRight, ArrowUp } from "lucide-react";
 import { BarList, DataTable, SprintProgressCard } from "@/components";
 import { t } from "@/hooks";
 import type { AnalysisSectionProps } from "@/interfaces";
+import { analysisValueLabel } from "@/lib/analysis";
 
 import { AnalysisPanel } from "./analysis-panel";
 
 const TREND_ICON = { 1: ArrowUp, 0: ArrowRight, [-1]: ArrowDown } as const;
-const toBars = (counts: Record<string, number>) => Object.entries(counts).map(([label, value]) => ({ label: t(label), value }));
+const toBars = (counts: Record<string, number>) => Object.entries(counts).map(([label, value]) => ({ label: t(analysisValueLabel(label)), value }));
 
 export const ProgressSection = ({ data }: AnalysisSectionProps<"progress">) => (
     <div className="space-y-4">
