@@ -3,7 +3,6 @@ export type SprintStatus = "planned" | "active" | "on_hold" | "completed" | "arc
 export interface SprintTaskSummaryInterface {
     total_tasks: number;
     completed_tasks: number;
-    total_story_points: number;
     total_estimated_hours: number;
 }
 

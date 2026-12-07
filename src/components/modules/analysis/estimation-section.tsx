@@ -28,18 +28,6 @@ export const EstimationSection = ({ data }: AnalysisSectionProps<"estimation">) 
             <AnalysisPanel title={t("By type")}>
                 <DataTable rows={Object.entries(data.by_type).map(([type, row]) => ({ type, ...row }))} rowKey={(r) => r.type} emptyLabel={t("No finished tasks in this range")} columns={estimationColumns<EstimationRowInterface & { type: string }>({ header: t("Type"), cell: (r) => r.type })} />
             </AnalysisPanel>
-            <AnalysisPanel title={t("Story points vs cycle time")} className="xl:col-span-2">
-                <DataTable
-                    rows={data.story_points_vs_cycle_time}
-                    rowKey={(r) => String(r.story_points)}
-                    emptyLabel={t("No finished tasks in this range")}
-                    columns={[
-                        { header: t("Story Points"), cell: (r) => r.story_points },
-                        { header: t("Tasks"), cell: (r) => r.tasks, align: "end" },
-                        { header: t("Avg cycle time"), cell: (r) => formatNumber(r.avg_cycle_hours, "h"), align: "end" },
-                    ]}
-                />
-            </AnalysisPanel>
         </div>
     </div>
 );

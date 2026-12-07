@@ -9,7 +9,7 @@ import { AnalysisPanel } from "./analysis-panel";
 const TREND_ICON = { 1: ArrowUp, 0: ArrowRight, [-1]: ArrowDown } as const;
 const toBars = (counts: Record<string, number>) => Object.entries(counts).map(([label, value]) => ({ label: t(label), value }));
 
-export const HealthSection = ({ data }: AnalysisSectionProps<"health">) => (
+export const ProgressSection = ({ data }: AnalysisSectionProps<"progress">) => (
     <div className="space-y-4">
         <AnalysisPanel title={t("Open sprints")}>
             {data.sprints.length === 0 ? (
@@ -32,11 +32,11 @@ export const HealthSection = ({ data }: AnalysisSectionProps<"health">) => (
                     { header: t("Open Tasks"), cell: (r) => r.open_tasks, align: "end" },
                     { header: t("Overdue"), cell: (r) => r.overdue_tasks, align: "end" },
                     {
-                        header: t("Points trend"),
+                        header: t("Done trend"),
                         align: "end",
                         cell: (r) => {
                             const Icon = TREND_ICON[r.trend];
-                            return <span className="inline-flex items-center gap-1">{r.points_done_before} → {r.points_done_recent}<Icon className="h-3.5 w-3.5" /></span>;
+                            return <span className="inline-flex items-center gap-1">{r.tasks_done_before} → {r.tasks_done_recent}<Icon className="h-3.5 w-3.5" /></span>;
                         },
                     },
                 ]}

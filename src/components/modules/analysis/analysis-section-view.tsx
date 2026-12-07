@@ -4,7 +4,7 @@ import { DeadlinesSection } from "./deadlines-section";
 import { DeliverySection } from "./delivery-section";
 import { EstimationSection } from "./estimation-section";
 import { FlowSection } from "./flow-section";
-import { HealthSection } from "./health-section";
+import { ProgressSection } from "./progress-section";
 import { PeopleSection } from "./people-section";
 import { QualitySection } from "./quality-section";
 
@@ -17,6 +17,6 @@ export const AnalysisSectionView = ({ data }: AnalysisSectionViewProps) => {
         case "estimation": return <EstimationSection data={data} />;
         case "quality": return <QualitySection data={data} />;
         case "people": return <PeopleSection data={data} />;
-        case "health": return <HealthSection data={data} />;
+        case "progress": return <ProgressSection data={data} />;
     }
 };

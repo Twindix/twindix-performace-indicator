@@ -14,8 +14,6 @@ export interface SprintProgressInterface {
     sprint: { id: string; name: string; status: string; project_id: string; start_date: string; end_date: string };
     tasks_total: number;
     tasks_done: number;
-    points_total: number;
-    points_done: number;
     percent_done: number;
     time_elapsed_percent: number;
     days_left: number;

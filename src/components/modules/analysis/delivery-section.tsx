@@ -18,14 +18,13 @@ export const DeliverySection = ({ data }: AnalysisSectionProps<"delivery">) => (
                     { header: t("Not Done"), cell: (r) => r.tasks_not_done, align: "end" },
                     { header: t("Open"), cell: (r) => r.tasks_open, align: "end" },
                     { header: t("Carried over"), cell: (r) => r.carried_over, align: "end" },
-                    { header: t("Points"), cell: (r) => `${r.points_done} / ${r.points_total}`, align: "end" },
                 ]}
             />
         </AnalysisPanel>
         <AnalysisPanel title={t("Weekly throughput")}>
             <BarList
                 emptyLabel={t("Nothing finished in this range")}
-                items={data.throughput.map((w) => ({ label: formatDate(w.week_start), value: w.tasks_done, display: `${w.tasks_done} · ${w.points_done} ${t("pts")}` }))}
+                items={data.throughput.map((w) => ({ label: formatDate(w.week_start), value: w.tasks_done }))}
             />
         </AnalysisPanel>
         <AnalysisPanel title={data.burndown ? `${t("Burndown")} · ${data.burndown.sprint.name}` : t("Burndown")}>
@@ -36,7 +35,7 @@ export const DeliverySection = ({ data }: AnalysisSectionProps<"delivery">) => (
                     emptyLabel={t("No days yet")}
                     columns={[
                         { header: t("Date"), cell: (d) => formatDate(d.date) },
-                        { header: t(data.burndown.unit === "story_points" ? "Points left" : "Tasks left"), cell: (d) => d.remaining, align: "end" },
+                        { header: t("Tasks left"), cell: (d) => d.remaining, align: "end" },
                         { header: t("Ideal"), cell: (d) => d.ideal, align: "end" },
                     ]}
                 />

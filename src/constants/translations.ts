@@ -30,7 +30,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "QA": { en: "QA", ar: "ضمان الجودة" },
     "Done": { en: "Done", ar: "مكتمل" },
     "Assignee": { en: "Assignee", ar: "المسؤول" },
-    "Story Points": { en: "Story Points", ar: "نقاط القصة" },
     "Created": { en: "Created", ar: "تاريخ الإنشاء" },
     "Search tasks or tags...": { en: "Search tasks or tags...", ar: "البحث في المهام أو الوسوم..." },
     "All Priorities": { en: "All Priorities", ar: "جميع الأولويات" },
@@ -206,7 +205,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Change Status": { en: "Change Status", ar: "تغيير الحالة" },
 
     // Time logs
-    "pts": { en: "pts", ar: "نقطة" },
 
     // Alerts
     "Are you sure you want to delete": { en: "Are you sure you want to delete", ar: "هل أنت متأكد من حذف" },
@@ -433,7 +431,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Analysis": { en: "Analysis", ar: "التحليل" },
     "Avg": { en: "Avg", ar: "المتوسط" },
     "Avg actual": { en: "Avg actual", ar: "متوسط الفعلي" },
-    "Avg cycle time": { en: "Avg cycle time", ar: "متوسط مدة الإنجاز" },
     "Avg estimated": { en: "Avg estimated", ar: "متوسط التقدير" },
     "Avg lateness": { en: "Avg lateness", ar: "متوسط التأخير" },
     "Burndown": { en: "Burndown", ar: "مخطط الاحتراق" },
@@ -492,8 +489,8 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Overdue now": { en: "Overdue now", ar: "المتأخر الآن" },
     "People": { en: "People", ar: "الأشخاص" },
     "Person": { en: "Person", ar: "الشخص" },
-    "Points": { en: "Points", ar: "النقاط" },
-    "Points trend": { en: "Points trend", ar: "اتجاه النقاط" },
+    "Done trend": { en: "Done trend", ar: "اتجاه المنجز" },
+    "Tasks left": { en: "Tasks left", ar: "المهام المتبقية" },
     "Quality": { en: "Quality", ar: "الجودة" },
     "Rate": { en: "Rate", ar: "النسبة" },
     "Reopen rate": { en: "Reopen rate", ar: "نسبة إعادة الفتح" },
@@ -502,7 +499,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Sent back to ready": { en: "Sent back to ready", ar: "أُعيدت إلى جاهزة" },
     "Sprint": { en: "Sprint", ar: "السبرنت" },
     "Status changes / day": { en: "Status changes / day", ar: "تغييرات الحالة / يوم" },
-    "Story points vs cycle time": { en: "Story points vs cycle time", ar: "نقاط القصة مقابل مدة الإنجاز" },
     "Stuck longest (open tasks)": { en: "Stuck longest (open tasks)", ar: "الأطول توقفاً (مهام مفتوحة)" },
     "Task": { en: "Task", ar: "المهمة" },
     "The analysis page is available to admins.": { en: "The analysis page is available to admins.", ar: "صفحة التحليل متاحة للمسؤولين." },

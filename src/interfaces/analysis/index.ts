@@ -1,7 +1,7 @@
 import type { UserBrief } from "@/interfaces/common";
 import type { SprintProgressInterface, TaskBriefInterface } from "@/interfaces/dashboard";
 
-export type AnalysisSection = "delivery" | "flow" | "deadlines" | "estimation" | "quality" | "people" | "health";
+export type AnalysisSection = "delivery" | "flow" | "deadlines" | "estimation" | "quality" | "people" | "progress";
 
 /** Filters shared by every section (comma-separated ids). Dates are YYYY-MM-DD; default the last 90 days, at most 366. */
 export interface AnalysisFiltersInterface {
@@ -30,9 +30,9 @@ interface SectionBase<S extends AnalysisSection> {
 }
 
 export interface DeliveryAnalysisInterface extends SectionBase<"delivery"> {
-    velocity: { sprint: NamedRefInterface; tasks_total: number; tasks_done: number; tasks_not_done: number; tasks_open: number; carried_over: number; points_total: number; points_done: number }[];
-    throughput: { week_start: string; tasks_done: number; points_done: number }[];
-    burndown: { sprint: NamedRefInterface; unit: "story_points" | "tasks"; total: number; days: { date: string; remaining: number; ideal: number }[] } | null;
+    velocity: { sprint: NamedRefInterface; tasks_total: number; tasks_done: number; tasks_not_done: number; tasks_open: number; carried_over: number }[];
+    throughput: { week_start: string; tasks_done: number }[];
+    burndown: { sprint: NamedRefInterface; total: number; days: { date: string; remaining: number; ideal: number }[] } | null;
 }
 
 export interface FlowAnalysisInterface extends SectionBase<"flow"> {
@@ -68,7 +68,6 @@ export interface EstimationAnalysisInterface extends SectionBase<"estimation"> {
     overall: EstimationRowInterface;
     by_member: ({ user: UserBrief } & EstimationRowInterface)[];
     by_type: Record<string, EstimationRowInterface>;
-    story_points_vs_cycle_time: { story_points: number; tasks: number; avg_cycle_hours: number | null }[];
 }
 
 export interface QualityAnalysisInterface extends SectionBase<"quality"> {
@@ -93,7 +92,7 @@ export interface PeopleAnalysisInterface extends SectionBase<"people"> {
     }[];
 }
 
-export interface HealthAnalysisInterface extends SectionBase<"health"> {
+export interface ProgressAnalysisInterface extends SectionBase<"progress"> {
     sprints: (SprintProgressInterface & { carried_in: number; overdue_tasks: number })[];
     projects: {
         project: NamedRefInterface;
@@ -101,8 +100,8 @@ export interface HealthAnalysisInterface extends SectionBase<"health"> {
         active_sprint: NamedRefInterface | null;
         open_tasks: number;
         overdue_tasks: number;
-        points_done_recent: number;
-        points_done_before: number;
+        tasks_done_recent: number;
+        tasks_done_before: number;
         trend: 1 | 0 | -1;
         trend_weeks: number;
     }[];
@@ -116,5 +115,5 @@ export interface AnalysisBySection {
     estimation: EstimationAnalysisInterface;
     quality: QualityAnalysisInterface;
     people: PeopleAnalysisInterface;
-    health: HealthAnalysisInterface;
+    progress: ProgressAnalysisInterface;
 }
