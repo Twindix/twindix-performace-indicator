@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, Clock, FolderKanban, Mail, PowerOff, RefreshCw, Shield, Zap } from "lucide-react";
+import { Briefcase, Calendar, Clock, FolderKanban, Mail, PowerOff, RefreshCw, Shield, Trash2, Zap } from "lucide-react";
 
 import { Badge, Button, InfoItem, Skeleton } from "@/atoms";
 import { Alert, FormField, Modal, ModalContent, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, UserAvatar } from "@/components";
@@ -9,7 +9,7 @@ import { isUserInactive } from "@/lib/users";
 import { formatDate, formatDateTime } from "@/utils";
 
 /** One user's details (`GET /users/{id}`), with the admin's role and activation controls. */
-export const UserDetailModal = ({ summary, user, isError, onRetry, onClose, canChangeRole, onChangeRole, isChangingRole, canToggleActive, onToggleActive }: UserDetailModalProps) => {
+export const UserDetailModal = ({ summary, user, isError, onRetry, onClose, canChangeRole, onChangeRole, isChangingRole, canToggleActive, onToggleActive, canDelete, onDelete, isDeleting }: UserDetailModalProps) => {
     // Open only while a user is selected; ignore details still in memory from a previous user.
     if (!summary) return null;
     const details = user?.id === summary.id ? user : null;
@@ -53,7 +53,7 @@ export const UserDetailModal = ({ summary, user, isError, onRetry, onClose, canC
                     </div>
                 )}
 
-                {(canChangeRole || canToggleActive) && (
+                {(canChangeRole || canToggleActive || canDelete) && (
                     <div className="mt-6 pt-4 border-t border-border space-y-4">
                         {canChangeRole && (
                             <FormField label={t("Role")} htmlFor="user-role">
@@ -68,6 +68,11 @@ export const UserDetailModal = ({ summary, user, isError, onRetry, onClose, canC
                         {canToggleActive && (
                             <Button variant={isInactive ? "outline" : "ghost-destructive"} className="w-full" icon={isInactive ? Zap : PowerOff} onClick={onToggleActive}>
                                 {isInactive ? t("Activate") : t("Deactivate")}
+                            </Button>
+                        )}
+                        {canDelete && (
+                            <Button variant="ghost-destructive" className="w-full" icon={Trash2} onClick={onDelete} disabled={isDeleting}>
+                                {t("Delete permanently")}
                             </Button>
                         )}
                     </div>

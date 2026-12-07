@@ -4,6 +4,7 @@ export { useUsersCreate } from "./use-users-create";
 export { useUsersUpdate } from "./use-users-update";
 export { useUsersPage } from "./use-users-page";
 export { useUserForm } from "./forms/use-user-form";
+export { useDeleteUser } from "./use-delete-user";
 export { useUserActivation } from "./use-user-activation";
 export { useUserDetail } from "./use-user-detail";
 export { useChangeUserRole } from "./use-change-user-role";

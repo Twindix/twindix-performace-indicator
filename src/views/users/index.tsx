@@ -31,7 +31,7 @@ export const UsersView = () => {
             >
                 <div className="flex flex-col gap-3">
                     {page.users.map((user) => (
-                        <UserRow key={user.id} user={user} canEdit={page.canEdit} onToggleActive={() => page.toggleActive(user)} onOpen={() => page.openUser(user)} />
+                        <UserRow key={user.id} user={user} canEdit={page.canManageUser(user)} onToggleActive={() => page.toggleActive(user)} canDelete={page.canDeleteUser(user)} onDelete={() => page.deleteUser(user)} onOpen={() => page.openUser(user)} />
                     ))}
                 </div>
 
@@ -49,6 +49,9 @@ export const UsersView = () => {
                 isChangingRole={page.isChangingRole}
                 canToggleActive={page.canToggleOpenedUser}
                 onToggleActive={() => { if (page.openedUser) page.toggleActive(page.openedUser); }}
+                canDelete={page.canDeleteOpenedUser}
+                onDelete={() => { if (page.openedUser) page.deleteUser(page.openedUser); }}
+                isDeleting={page.isDeleting}
             />
 
             <UserFormModal open={page.isAddOpen} onClose={page.closeAdd} form={form} assignableRoles={page.assignableRoles} />

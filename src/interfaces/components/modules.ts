@@ -46,6 +46,9 @@ export interface UserRowProps {
     user: UserSummaryInterface;
     canEdit: boolean;
     onToggleActive: () => void;
+    canDelete: boolean;
+    /** Erases the user for good. */
+    onDelete: () => void;
     /** Opens the user details window. */
     onOpen: () => void;
 }
@@ -128,6 +131,9 @@ export interface UserDetailModalProps {
     isChangingRole: boolean;
     canToggleActive: boolean;
     onToggleActive: () => void;
+    canDelete: boolean;
+    onDelete: () => void;
+    isDeleting: boolean;
 }
 
 /* from components/modules/analysis */

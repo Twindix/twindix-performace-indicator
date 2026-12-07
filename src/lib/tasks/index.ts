@@ -13,14 +13,18 @@ export const isTaskNotStartedYet = (task: Pick<TaskInterface, "start_time">): bo
 
 /**
  * The status moves this user may make (guide section 5): admins any allowed move, the assignee
- * forward only, and an assignee can't make a scheduled task ready before its start time.
- * The backend still enforces all of this.
+ * forward only. Only the assignee can finish a task as `done`, admins included (403 NOT_YOUR_TASK),
+ * and an assignee can't make a scheduled task ready before its start time. The backend still enforces all of this.
  */
 export const getAllowedStatusMoves = (task: TaskInterface, { isAdmin, isAssignee }: { isAdmin: boolean; isAssignee: boolean }): TaskStatus[] => {
     const moves = TASK_STATUS_MOVES[task.status];
     if (!moves) return [];
     const allowed = isAdmin ? [...moves.forward, ...moves.back] : isAssignee ? moves.forward : [];
-    return allowed.filter((to) => !(to === "ready" && !isAdmin && isTaskNotStartedYet(task)));
+    return allowed.filter((to) => {
+        if (to === "done" && !isAssignee) return false;
+        if (to === "ready" && !isAdmin && isTaskNotStartedYet(task)) return false;
+        return true;
+    });
 };
 
 /** A local "YYYY-MM-DDTHH:mm" from the date-time picker as ISO 8601 in UTC (the backend needs a timezone). */

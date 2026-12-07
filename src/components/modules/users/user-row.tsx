@@ -1,4 +1,4 @@
-import { PowerOff, Zap } from "lucide-react";
+import { PowerOff, Trash2, Zap } from "lucide-react";
 
 import { Badge, Card, CardContent } from "@/atoms";
 import { ActionsMenu, UserAvatar } from "@/components";
@@ -8,7 +8,7 @@ import { isUserInactive } from "@/lib/users";
 import { cn } from "@/utils";
 import type { UserRowProps } from "@/interfaces";
 
-export const UserRow = ({ user, canEdit, onToggleActive, onOpen }: UserRowProps) => {
+export const UserRow = ({ user, canEdit, onToggleActive, canDelete, onDelete, onOpen }: UserRowProps) => {
     const isInactive = isUserInactive(user);
 
     return (
@@ -32,6 +32,7 @@ export const UserRow = ({ user, canEdit, onToggleActive, onOpen }: UserRowProps)
                                 isInactive
                                     ? { label: "Activate", icon: Zap, iconClassName: "text-success", onSelect: onToggleActive, hidden: !canEdit }
                                     : { label: "Deactivate", icon: PowerOff, iconClassName: "text-warning", onSelect: onToggleActive, hidden: !canEdit },
+                                { label: "Delete permanently", icon: Trash2, iconClassName: "text-error", onSelect: onDelete, hidden: !canDelete },
                             ]}
                         />
                     </div>

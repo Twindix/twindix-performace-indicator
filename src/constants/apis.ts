@@ -25,6 +25,7 @@ export const apisData = {
         activate: (id: string) => `/users/${id}/activate`,
         password: (id: string) => `/users/${id}/password`,
         deactivate: (id: string) => `/users/${id}`,
+        permanentDelete: (id: string) => `/users/${id}/permanent`,
     },
     projects: {
         list: "/projects",

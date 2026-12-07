@@ -85,6 +85,7 @@ export const TASK_EVENT_LABELS: Record<string, string> = {
 export const TASK_EVENT_REASONS: Record<string, string> = {
     start_time_reached: "Start time reached",
     user_deactivated: "Assignee deactivated",
+    user_deleted: "Assignee deleted",
     removed_from_project: "Assignee removed from project",
     sprint_completed: "Sprint completed",
 };

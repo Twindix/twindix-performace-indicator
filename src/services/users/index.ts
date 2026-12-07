@@ -1,5 +1,5 @@
 import { apisData } from "@/constants";
-import type { CreateUserPayloadInterface, DeactivateUserResultInterface, RoleTier, UpdateUserPayloadInterface, UserInterface, UserListParamsInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
+import type { CreateUserPayloadInterface, DeactivateUserResultInterface, PermanentDeleteUserResultInterface, RoleTier, UpdateUserPayloadInterface, UserInterface, UserListParamsInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
 import { api } from "@/lib/api";
 
 export const usersService = {
@@ -12,4 +12,6 @@ export const usersService = {
     activateHandler: (id: string) => api.patch<UserInterface>(apisData.users.activate(id)),
     /** Deactivates the user; the backend may ask for confirmation first. */
     deactivateHandler: (id: string) => api.delete<DeactivateUserResultInterface>(apisData.users.deactivate(id)),
+    /** Erases the user for good; the backend always asks for confirmation first. */
+    permanentDeleteHandler: (id: string) => api.delete<PermanentDeleteUserResultInterface>(apisData.users.permanentDelete(id)),
 };

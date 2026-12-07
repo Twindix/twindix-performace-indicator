@@ -418,6 +418,8 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "projects": { en: "projects", ar: "مشاريع" },
     "Role": { en: "Role", ar: "الدور" },
     "Deactivate": { en: "Deactivate", ar: "تعطيل" },
+    "Delete permanently": { en: "Delete permanently", ar: "حذف نهائي" },
+    "Assignee deleted": { en: "Assignee deleted", ar: "تم حذف المسؤول" },
     "Role changed.": { en: "Role changed.", ar: "تم تغيير الدور." },
     "Failed to change the role.": { en: "Failed to change the role.", ar: "فشل تغيير الدور." },
 

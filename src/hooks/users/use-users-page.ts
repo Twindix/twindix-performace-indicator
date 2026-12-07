@@ -6,13 +6,14 @@ import { useAuth } from "../auth/use-auth";
 import { usePermissions } from "../permissions";
 import { useTarget } from "../shared";
 import { useChangeUserRole } from "./use-change-user-role";
+import { useDeleteUser } from "./use-delete-user";
 import { useUserActivation } from "./use-user-activation";
 import { useUserDetail } from "./use-user-detail";
 import { useUsersList } from "./use-users-list";
 
 /**
  * Everything the Users page does: the list, the add-user modal, the user details window
- * (with role change), and activating / deactivating accounts.
+ * (with role change), activating / deactivating accounts, and deleting them for good.
  */
 export const useUsersPage = () => {
     const p = usePermissions();
@@ -23,6 +24,7 @@ export const useUsersPage = () => {
     const detail = useUserDetail(opened.target?.id);
     const { activateHandler, deactivateHandler } = useUserActivation();
     const { changeRoleHandler, isLoading: isChangingRole } = useChangeUserRole();
+    const { deleteHandler, isLoading: isDeleting } = useDeleteUser();
 
     const toggleActive = async (user: UserSummaryInterface) => {
         if (isUserInactive(user)) {
@@ -33,6 +35,13 @@ export const useUsersPage = () => {
             list.refetch();
         }
         if (opened.target?.id === user.id) detail.refetch();
+    };
+
+    /** Erases the user for good (the backend asks first), then drops them from the list. */
+    const deleteUser = async (user: UserSummaryInterface) => {
+        if (!(await deleteHandler(user.id))) return;
+        list.removeUserLocal(user.id);
+        if (opened.target?.id === user.id) opened.close();
     };
 
     const changeRole = async (role: RoleTier) => {
@@ -59,6 +68,8 @@ export const useUsersPage = () => {
         closeAdd: addModal.close,
         onCreated,
         toggleActive,
+        deleteUser,
+        isDeleting,
         openedUser: opened.target,
         openUser: opened.open,
         closeUser: opened.close,
@@ -67,9 +78,12 @@ export const useUsersPage = () => {
         isChangingRole,
         canCreate: p.users.create(),
         canEdit: p.users.edit(),
-        // Admins can't change their own role or deactivate themselves (OWN_ROLE / OWN_ACCOUNT).
+        // Admins can't change their own role, deactivate or delete themselves (OWN_ROLE / OWN_ACCOUNT).
         canChangeRole: p.users.changeRole() && !isSelf,
         canToggleOpenedUser: p.users.deactivate() && !isSelf,
+        canDeleteOpenedUser: p.users.delete() && !isSelf,
+        canManageUser: (user: UserSummaryInterface) => p.users.deactivate() && user.id !== me?.id,
+        canDeleteUser: (user: UserSummaryInterface) => p.users.delete() && user.id !== me?.id,
         assignableRoles: p.role ? assignableRolesFor(p.role) : [],
     };
 };

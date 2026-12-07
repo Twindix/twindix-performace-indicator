@@ -45,3 +45,10 @@ export interface DeactivateUserResultInterface {
     removed_from_projects: number;
 }
 
+/** `DELETE /users/{id}/permanent`: what happened to the erased user's work. */
+export interface PermanentDeleteUserResultInterface {
+    closed_tasks: number;
+    unassigned_tasks: number;
+    removed_from_projects: number;
+}
+
