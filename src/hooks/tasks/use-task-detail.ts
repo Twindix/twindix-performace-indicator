@@ -125,7 +125,8 @@ export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onCl
             label: getTaskStatusMeta(to).label,
             direction: task && TASK_STATUS_MOVES[task.status].forward.includes(to) ? "forward" as const : "back" as const,
         })),
-        moveTo: (to: TaskStatus) => { if (task) moveTask(task, to); },
+        /** Moves the task on, then closes the window once the change is saved. */
+        moveTo: async (to: TaskStatus) => { if (task && await moveTask(task, to)) onClose(); },
         isReadOnly,
         canDelete: p.tasks.delete(),
         requirements,

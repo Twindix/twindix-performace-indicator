@@ -73,6 +73,7 @@ export const useTasksPage = () => {
             patchTaskLocal(updated);
             if (selected.target?.id === updated.id) selected.open(updated);
         }
+        return !!updated;
     }, [updateStatusHandler, patchTaskLocal, selected]);
 
     /** Apply a partial change to a task in the list and in the open modal. */

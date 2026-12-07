@@ -156,7 +156,8 @@ export interface UseTaskDetailArgs {
     task: TaskInterface | null;
     patchTask: (id: string, updates: Partial<TaskInterface>) => void;
     removeTaskLocal: (id: string) => void;
-    moveTask: (task: TaskInterface, status: TaskStatus) => void;
+    /** Resolves to true when the status change was saved. */
+    moveTask: (task: TaskInterface, status: TaskStatus) => Promise<boolean>;
     onClose: () => void;
     /** The project or sprint is on hold / completed and the user is a member. */
     isReadOnly: boolean;
