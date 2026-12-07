@@ -12,7 +12,8 @@ export interface TaskSummaryInterface {
     title: string;
     status: TaskStatus;
     priority: TaskPriorityValue;
-    assignee: UserBrief | null;
+    /** Everyone working on the task; empty when its users were deleted for good. */
+    assignees: UserBrief[];
     dead_time_status: "overdue" | "approaching" | null;
     /** True while the task's project or sprint isn't active: it can't move to ready or in progress. */
     blocked?: boolean;
@@ -84,7 +85,8 @@ export interface TaskListParamsInterface extends ListParams {
 /** `POST /sprints/{id}/tasks`. Times are ISO 8601 with a timezone. */
 export interface CreateTaskPayloadInterface {
     title: string;
-    assigned_to: string;
+    /** 1 to 20 distinct active users. */
+    assignee_ids: string[];
     estimated_hours: number;
     description?: string;
     priority?: TaskPriorityValue;
@@ -94,7 +96,7 @@ export interface CreateTaskPayloadInterface {
     requirements?: string[];
 }
 
-/** `PUT /tasks/{id}`: admins any field; the assignee `start_time` only. */
+/** `PUT /tasks/{id}`: admins any field (`assignee_ids` replaces the whole list); an assignee `start_time` only. */
 export type UpdateTaskPayloadInterface = Partial<Omit<CreateTaskPayloadInterface, "requirements">>;
 
 export interface CreateRequirementPayloadInterface {

@@ -15,6 +15,8 @@ export const PeopleSection = ({ data }: AnalysisSectionProps<"people">) => (
             columns={[
                 { header: t("Person"), cell: (r) => <UserAvatar initials={r.user.avatar_initials} name={r.user.full_name} className="h-6 w-6" /> },
                 { header: t("Role"), cell: (r) => t(ROLE_TIER_LABELS[r.role_tier as RoleTier] ?? r.role_tier) },
+                { header: t("Assigned"), cell: (r) => r.tasks.total, align: "end" },
+                { header: t("Open"), cell: (r) => r.tasks.open, align: "end" },
                 { header: t("Done"), cell: (r) => r.done, align: "end" },
                 { header: t("Not Done"), cell: (r) => r.not_done, align: "end" },
                 { header: t("On-Time Rate"), cell: (r) => formatNumber(r.on_time_rate, "%"), align: "end" },

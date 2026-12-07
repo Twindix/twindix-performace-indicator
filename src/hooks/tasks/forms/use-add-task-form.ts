@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { EMPTY_ADD_TASK_FORM } from "@/constants";
+import { EMPTY_ADD_TASK_FORM, MAX_TASK_ASSIGNEES } from "@/constants";
 import type { AddTaskFormState, TaskInterface, UseAddTaskFormArgs } from "@/interfaces";
 import { toIsoWithTimezone } from "@/lib/tasks";
 import { useAppSelector } from "@/store";
@@ -17,7 +17,8 @@ export const useAddTaskForm = ({ isOpen, onCreated }: UseAddTaskFormArgs) => {
         validate: (v) => {
             const errors: Record<string, string> = {};
             if (!v.title.trim()) errors.title = t("Title is required");
-            if (!v.assigned_to) errors.assigned_to = t("Assignee is required");
+            if (v.assigneeIds.length === 0) errors.assignee_ids = t("Assignee is required");
+            else if (v.assigneeIds.length > MAX_TASK_ASSIGNEES) errors.assignee_ids = t("A task can have at most 20 assignees");
             if (!v.estimatedHours || v.estimatedHours <= 0) errors.estimated_hours = t("Estimated hours is required");
             return errors;
         },
@@ -26,7 +27,7 @@ export const useAddTaskForm = ({ isOpen, onCreated }: UseAddTaskFormArgs) => {
             return createHandler(activeSprintId, {
                 title: v.title.trim(),
                 description: v.description.trim() || undefined,
-                assigned_to: v.assigned_to,
+                assignee_ids: v.assigneeIds,
                 priority: v.priority,
                 estimated_hours: v.estimatedHours,
                 start_time: toIsoWithTimezone(v.startTime),

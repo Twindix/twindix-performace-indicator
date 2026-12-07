@@ -39,7 +39,7 @@ export interface FlowAnalysisInterface extends SectionBase<"flow"> {
     cycle_time_hours: { overall: StatsInterface; by_priority: Record<string, StatsInterface>; by_type: Record<string, StatsInterface>; by_member: ({ user: UserBrief } & StatsInterface)[] };
     lead_time_hours: { overall: StatsInterface; by_priority: Record<string, StatsInterface> };
     time_in_status_hours: Record<string, { tasks: number; avg: number | null; median: number | null }>;
-    aging: { task: TaskBriefInterface; assignee: UserBrief | null; in_status_since: string; hours_in_status: number }[];
+    aging: { task: TaskBriefInterface; assignees: UserBrief[]; in_status_since: string; hours_in_status: number }[];
 }
 
 export interface OnTimeInterface {
@@ -53,7 +53,7 @@ export interface DeadlinesAnalysisInterface extends SectionBase<"deadlines"> {
     on_time: { overall: OnTimeInterface; by_member: ({ user: UserBrief } & OnTimeInterface)[]; by_project: ({ project: NamedRefInterface } & OnTimeInterface)[] };
     lateness_hours: StatsInterface;
     weekly: { week_start: string; on_time: number; late: number }[];
-    overdue_now: { count: number; by_project: { project: NamedRefInterface; count: number }[]; tasks: { task: TaskBriefInterface; assignee: UserBrief | null; hours_overdue: number }[] };
+    overdue_now: { count: number; by_project: { project: NamedRefInterface; count: number }[]; tasks: { task: TaskBriefInterface; assignees: UserBrief[]; hours_overdue: number }[] };
 }
 
 export interface EstimationRowInterface {
@@ -83,6 +83,8 @@ export interface PeopleAnalysisInterface extends SectionBase<"people"> {
     people: {
         user: UserBrief;
         role_tier: string;
+        /** Every task they're assigned to (within the project/sprint filters, any date). */
+        tasks: { total: number; open: number; done: number; not_done: number };
         done: number;
         not_done: number;
         on_time_rate: number | null;

@@ -64,10 +64,12 @@ export const TaskDetailModal = ({ task, onClose, detail }: TaskDetailModalProps)
 
                 {/* Details */}
                 <div className="grid grid-cols-2 gap-4 mt-4 pb-4 border-b border-border">
-                    <InfoItem icon={User} label={t("Assignee")}>
-                        {task.assignee ? (
-                            <span className="flex mt-0.5">
-                                <UserAvatar initials={task.assignee.avatar_initials} name={task.assignee.full_name} className="h-5 w-5" fallbackClassName="text-[8px]" />
+                    <InfoItem icon={User} label={t("Assignees")}>
+                        {task.assignees.length > 0 ? (
+                            <span className="flex flex-col gap-1 mt-0.5">
+                                {task.assignees.map((a) => (
+                                    <UserAvatar key={a.id} initials={a.avatar_initials} name={a.full_name} className="h-5 w-5" fallbackClassName="text-[8px]" />
+                                ))}
                             </span>
                         ) : (
                             <span className="text-sm font-medium text-text-muted">{t("Unassigned")}</span>

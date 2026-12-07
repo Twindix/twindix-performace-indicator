@@ -34,6 +34,9 @@ export const TASK_STATUS_FILTER_OPTIONS = TASK_STATUSES.map(({ status, label }) 
 export const TASK_PRIORITY_FILTER_OPTIONS = TASK_PRIORITY_OPTIONS.map(({ value, label }) => ({ value, label }));
 
 /** Filters on the Tasks page (each "all" by default). */
+/** The backend accepts 1 to this many assignees per task. */
+export const MAX_TASK_ASSIGNEES = 20;
+
 export const TASK_FILTER_KEYS = ["status", "priority", "assigned_to"] as const;
 export const TASK_PRIORITY_VARIANT: Record<string, "error" | "warning" | "default" | "secondary"> = {
     [TaskPriority.Critical]: "error",
@@ -66,7 +69,7 @@ export const tasksConstants = {
 export const EMPTY_ADD_TASK_FORM: AddTaskFormState = {
     title: "",
     description: "",
-    assigned_to: "",
+    assigneeIds: [],
     priority: TaskPriority.Medium,
     estimatedHours: 0,
     requirements: [],

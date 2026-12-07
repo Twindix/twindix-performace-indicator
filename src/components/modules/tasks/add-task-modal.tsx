@@ -1,7 +1,7 @@
 import { AlertCircle, CalendarClock, Clock, FileText, ListChecks, Plus, User, X } from "lucide-react";
 
 import { Button, DateTimePicker, Input, Textarea } from "@/atoms";
-import { FormField, Modal, ModalActions, ModalContent, ModalDescription, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components";
+import { Combobox, FormField, Modal, ModalActions, ModalContent, ModalDescription, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components";
 import { buttonsConstants, TASK_PRIORITY_OPTIONS } from "@/constants";
 import type { AddTaskModalProps } from "@/interfaces";
 import type { TaskPriority } from "@/enums";
@@ -58,20 +58,17 @@ export const AddTaskModal = ({ open, onClose, members, form }: AddTaskModalProps
                     </FormField>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <FormField label={t("Assigned To")} htmlFor="assignee" icon={User} required error={getError("assigned_to")}>
-                            <Select value={values.assigned_to} onValueChange={(v) => setValue("assigned_to", v)}>
-                                <SelectTrigger id="assignee" className="w-full"><SelectValue placeholder={t("Select assignee")} /></SelectTrigger>
-                                <SelectContent>
-                                    {members.map((member) => (
-                                        <SelectItem key={member.id} value={member.id}>
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-xs font-medium bg-muted rounded-full h-5 w-5 flex items-center justify-center">{member.avatar_initials}</span>
-                                                <span>{member.full_name}</span>
-                                            </div>
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                        <FormField label={t("Assigned To")} htmlFor="assignee" icon={User} required error={getError("assignee_ids")}>
+                            <Combobox
+                                multiple
+                                values={values.assigneeIds}
+                                onValuesChange={(ids) => setValue("assigneeIds", ids)}
+                                options={members.map((member) => ({ value: member.id, label: member.full_name }))}
+                                placeholder={t("Select assignees")}
+                                searchPlaceholder={t("Search users...")}
+                                emptyLabel={t("No matches")}
+                                triggerClassName="w-full"
+                            />
                         </FormField>
 
                         <FormField label={t("Priority")} htmlFor="priority" icon={AlertCircle} error={getError("priority")}>

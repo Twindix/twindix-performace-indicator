@@ -1,9 +1,9 @@
-// Guide section 5: admins do everything; the assignee works on their own task (ticks requirements, moves it forward).
+// Guide section 5: admins do everything; a task's assignees work on it (tick requirements, move it forward).
 import type { Ctx, TaskInterface } from "@/interfaces";
 import { isAdmin } from "./helpers";
 
 const isAssignee = (task: TaskInterface | null | undefined, ctx: Ctx): boolean =>
-    !!task?.assignee?.id && task.assignee.id === ctx.userId;
+    !!task && (task.assignees ?? []).some((a) => a.id === ctx.userId);
 
 export const tasksPolicy = {
     view:               (_: Ctx) => true,

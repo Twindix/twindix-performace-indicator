@@ -8,7 +8,7 @@ export interface RequirementDraftInterface {
 export interface AddTaskFormState {
     title: string;
     description: string;
-    assigned_to: string;
+    assigneeIds: string[];
     priority: TaskPriority;
     estimatedHours: number;
     requirements: RequirementDraftInterface[];

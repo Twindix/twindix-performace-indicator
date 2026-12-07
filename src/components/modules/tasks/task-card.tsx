@@ -1,7 +1,7 @@
 import { Clock, ListChecks } from "lucide-react";
 
 import { Badge } from "@/atoms";
-import { UserAvatar } from "@/components";
+import { UserAvatarGroup } from "@/components";
 import { TASK_PRIORITY_VARIANT } from "@/constants";
 import { t } from "@/hooks";
 import { capitalize } from "@/utils";
@@ -30,8 +30,8 @@ export const TaskCard = ({ task, onSelect }: TaskCardProps) => {
                     )}
                     {task.estimated_hours ? <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{task.estimated_hours}h</span> : null}
                 </div>
-                {task.assignee ? (
-                    <UserAvatar initials={task.assignee.avatar_initials} name={task.assignee.full_name} className="h-5 w-5" fallbackClassName="text-[8px]" />
+                {task.assignees.length > 0 ? (
+                    <UserAvatarGroup users={task.assignees} className="h-5 w-5" fallbackClassName="text-[8px]" />
                 ) : (
                     <span>{t("Unassigned")}</span>
                 )}

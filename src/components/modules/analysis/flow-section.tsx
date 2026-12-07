@@ -51,7 +51,7 @@ export const FlowSection = ({ data }: AnalysisSectionProps<"flow">) => (
                 columns={[
                     { header: t("Task"), cell: (r) => <span>{r.task.task_number} · {r.task.title}</span> },
                     { header: t("Status"), cell: (r) => t(analysisValueLabel(r.task.status)) },
-                    { header: t("Assignee"), cell: (r) => r.assignee?.full_name ?? t("Unassigned") },
+                    { header: t("Assignees"), cell: (r) => (r.assignees.length > 0 ? r.assignees.map((a) => a.full_name).join(", ") : t("Unassigned")) },
                     { header: t("In status since"), cell: (r) => formatDateTime(r.in_status_since) },
                     { header: t("Hours"), cell: (r) => formatNumber(r.hours_in_status, "h"), align: "end" },
                 ]}

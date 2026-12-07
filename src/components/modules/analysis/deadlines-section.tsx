@@ -42,7 +42,7 @@ export const DeadlinesSection = ({ data }: AnalysisSectionProps<"deadlines">) =>
                     emptyLabel={t("Nothing is overdue")}
                     columns={[
                         { header: t("Task"), cell: (r) => `${r.task.task_number} · ${r.task.title}` },
-                        { header: t("Assignee"), cell: (r) => r.assignee?.full_name ?? t("Unassigned") },
+                        { header: t("Assignees"), cell: (r) => (r.assignees.length > 0 ? r.assignees.map((a) => a.full_name).join(", ") : t("Unassigned")) },
                         { header: t("Overdue by"), cell: (r) => formatNumber(r.hours_overdue, "h"), align: "end" },
                     ]}
                 />

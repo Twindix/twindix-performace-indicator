@@ -2,7 +2,7 @@ export { Modal, ModalActions, ModalContent, ModalHeader, ModalTitle, ModalDescri
 export { ConfirmModal } from "./confirm-modal";
 export { FormField } from "./form-field";
 export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";
-export { Avatar, AvatarFallback, UserAvatar } from "./avatar";
+export { Avatar, AvatarFallback, UserAvatar, UserAvatarGroup } from "./avatar";
 export { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "./select";
 export { Combobox } from "./combobox";
 export { Checkbox } from "./checkbox";

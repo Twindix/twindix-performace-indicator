@@ -1,3 +1,4 @@
+import type { UserBrief } from "@/interfaces/common";
 import type { SprintProgressInterface } from "@/interfaces/dashboard";
 import type { VariantProps } from "class-variance-authority";
 import type { badgeVariants } from "@/atoms/badge";
@@ -153,6 +154,18 @@ export interface UserAvatarProps {
     /** Shown next to the avatar when set. */
     name?: string | null;
     /** Avatar box size classes (default h-7 w-7). */
+    className?: string;
+    fallbackClassName?: string;
+    nameClassName?: string;
+}
+
+/* from components/avatar.tsx */
+export interface UserAvatarGroupProps {
+    users: UserBrief[];
+    /** Avatars shown before "+N" (default 3). */
+    max?: number;
+    /** With a single person, show their name beside the avatar. */
+    showName?: boolean;
     className?: string;
     fallbackClassName?: string;
     nameClassName?: string;
