@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { READ_ONLY_STATUSES, TASK_STATUS_MOVES } from "@/constants";
 import type { RequirementInterface, TaskStatus, UseTaskDetailArgs } from "@/interfaces";
 import { runOptimistic } from "@/lib/api";
-import { getAllowedStatusMoves, getStatusMoveBlocker, getTaskStatusMeta, isTaskFinished } from "@/lib/tasks";
+import { getAllowedStatusMoves, getStatusMoveBlocker, getTaskBlockedMessage, getTaskStatusMeta, isTaskFinished } from "@/lib/tasks";
 import { useAppSelector } from "@/store";
 
 import { usePermissions } from "../permissions";
@@ -20,7 +20,6 @@ import { useTaskHistory } from "./use-task-history";
  */
 export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onClose, isReadOnly }: UseTaskDetailArgs) => {
     const p = usePermissions();
-    const isAdmin = p.role === "admin";
     const activeProjectId = useAppSelector((state) => state.project.activeProjectId);
     const { sprints } = useProjectSprints(activeProjectId);
     const { getAllHandler } = useGetRequirement();
@@ -52,17 +51,13 @@ export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onCl
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [taskId]);
 
-    const isAssignee = !!task && p.tasks.isAssignee(task);
     const isFinished = isTaskFinished(task?.status);
     const canWork = !!task && !isReadOnly;
     // Finished tasks' requirements are frozen until the task is reopened (422 TASK_FINISHED).
     const canToggleRequirements = canWork && !isFinished && p.tasks.toggleRequirement(task);
     const canManageRequirements = canWork && !isFinished && p.tasks.manageRequirements();
 
-    const statusMoves = useMemo(
-        () => (task && canWork ? getAllowedStatusMoves(task, { isAdmin, isAssignee }) : []),
-        [task, canWork, isAdmin, isAssignee],
-    );
+    const statusMoves = useMemo(() => (task && canWork ? getAllowedStatusMoves(task) : []), [task, canWork]);
 
     const addRequirement = useInlineEdit(async (content) => {
         if (!taskId) return null;
@@ -127,6 +122,8 @@ export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onCl
             blockedReason: task ? getStatusMoveBlocker(task, to) : null,
         })),
         /** Moves the task on, then closes the window once the change is saved. */
+        /** Why the task can't be made ready or started now (project or sprint not active). */
+        blockedMessage: task ? getTaskBlockedMessage(task) : null,
         moveTo: async (to: TaskStatus) => { if (task && await moveTask(task, to)) onClose(); },
         isReadOnly,
         canDelete: p.tasks.delete(),

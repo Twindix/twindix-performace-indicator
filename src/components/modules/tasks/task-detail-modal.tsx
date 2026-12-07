@@ -58,6 +58,7 @@ export const TaskDetailModal = ({ task, onClose, detail }: TaskDetailModalProps)
                         ))}
                     </div>
                 </div>
+                {detail.blockedMessage && <p className="mt-1.5 text-xs text-text-muted">{t(detail.blockedMessage)}</p>}
                 {detail.statusMoves.filter((move) => move.blockedReason).map((move) => (
                     <p key={move.status} className="mt-1.5 text-xs text-text-muted">{t(move.blockedReason!)}</p>
                 ))}

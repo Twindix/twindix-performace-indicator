@@ -84,7 +84,7 @@ export interface PeopleAnalysisInterface extends SectionBase<"people"> {
         user: UserBrief;
         role_tier: string;
         /** Every task they're assigned to (within the project/sprint filters, any date). */
-        tasks: { total: number; open: number; done: number; not_done: number };
+        tasks: { total: number; open: number; archive: number; ready: number; in_progress: number; done: number; not_done: number };
         done: number;
         not_done: number;
         on_time_rate: number | null;

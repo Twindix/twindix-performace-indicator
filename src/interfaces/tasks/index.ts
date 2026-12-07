@@ -18,6 +18,8 @@ export interface TaskSummaryInterface {
     /** True while the task's project or sprint isn't active: it can't move to ready or in progress. */
     blocked?: boolean;
     blocked_reason?: TaskBlockedReason | null;
+    /** Where the current user may move the task right now; empty when they can't move it. */
+    allowed_statuses?: TaskStatus[];
 }
 
 /** `GET /tasks/{id}`: the summary plus every field. List rows only have the summary ones. */
