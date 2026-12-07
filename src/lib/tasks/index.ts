@@ -13,7 +13,8 @@ export const isTaskNotStartedYet = (task: Pick<TaskInterface, "start_time">): bo
 
 /**
  * The status moves this user may make (guide section 5): admins any allowed move, the assignee
- * forward only. Only the assignee can finish a task as `done`, admins included (403 NOT_YOUR_TASK),
+ * forward only. Only the assignee can start a ready task (`in_progress`) or finish it as `done`, admins
+ * included (403 NOT_YOUR_TASK); reopening a finished task stays admin-only,
  * and an assignee can't make a scheduled task ready before its start time. The backend still enforces all of this.
  */
 export const getAllowedStatusMoves = (task: TaskInterface, { isAdmin, isAssignee }: { isAdmin: boolean; isAssignee: boolean }): TaskStatus[] => {
@@ -22,6 +23,7 @@ export const getAllowedStatusMoves = (task: TaskInterface, { isAdmin, isAssignee
     const allowed = isAdmin ? [...moves.forward, ...moves.back] : isAssignee ? moves.forward : [];
     return allowed.filter((to) => {
         if (to === "done" && !isAssignee) return false;
+        if (to === "in_progress" && task.status === "ready" && !isAssignee) return false;
         if (to === "ready" && !isAdmin && isTaskNotStartedYet(task)) return false;
         return true;
     });
