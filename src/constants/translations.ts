@@ -17,7 +17,7 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Manage your account preferences and platform settings": { en: "Manage your account preferences and platform settings", ar: "إدارة تفضيلات حسابك وإعدادات المنصة" },
 
     // Dashboard widgets
-    "Health": { en: "Health", ar: "الصحة" },
+    "Progress": { en: "Progress", ar: "التقدم" },
     "Total Tasks": { en: "Total Tasks", ar: "إجمالي المهام" },
     "Completed": { en: "Completed", ar: "المكتملة" },
 

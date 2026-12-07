@@ -8,7 +8,7 @@ export const ANALYSIS_TABS: { value: AnalysisSection; label: string; description
     { value: "estimation", label: "Estimation", description: "Estimated vs actual hours." },
     { value: "quality", label: "Quality", description: "Not done, reopened and sent-back work." },
     { value: "people", label: "People", description: "What each person finished and how." },
-    { value: "health", label: "Health", description: "Open sprints and projects right now." },
+    { value: "health", label: "Progress", description: "Open sprints and projects right now." },
 ];
 
 /** Default range shown in the filters: the backend uses the last 90 days when none is sent. */
