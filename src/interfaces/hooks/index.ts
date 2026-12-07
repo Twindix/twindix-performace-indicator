@@ -161,8 +161,6 @@ export interface UseTaskDetailArgs {
     onClose: () => void;
     /** The project or sprint is on hold / completed and the user is a member. */
     isReadOnly: boolean;
-    /** Both the project and the sprint are active; tasks can only be made ready or started then. */
-    isWorkActive: boolean;
 }
 
 /* from hooks/tasks/use-tasks-list-lite.ts */
