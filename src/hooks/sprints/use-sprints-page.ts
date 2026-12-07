@@ -27,6 +27,7 @@ export const useSprintsPage = () => {
     const { activateHandler } = useActivateSprint();
     const { completeHandler, isLoading: isCompleting } = useCompleteSprint();
     const completing = useTarget<SprintInterface>();
+    const membersOf = useTarget<SprintInterface>();
     const [carryOverTo, setCarryOverTo] = useState("");
 
     const onSaved = (sprint: SprintInterface) => {
@@ -80,6 +81,9 @@ export const useSprintsPage = () => {
         confirmComplete,
         isCompleting,
         openTasks,
+        membersSprint: membersOf.target,
+        openMembers: membersOf.open,
+        closeMembers: membersOf.close,
         canCreate: p.sprints.create(),
         canEdit: p.sprints.edit(),
         canActivate: p.sprints.activate(),

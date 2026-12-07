@@ -36,6 +36,8 @@ export const apisData = {
         delete: (id: string) => `/projects/${id}`,
         restore: (id: string) => `/projects/${id}/restore`,
         sprints: (id: string) => `/projects/${id}/sprints`,
+        members: (id: string) => `/projects/${id}/members`,
+        member: (id: string, userId: string) => `/projects/${id}/members/${userId}`,
     },
     sprints: {
         detail: (id: string) => `/sprints/${id}`,
@@ -43,6 +45,7 @@ export const apisData = {
         delete: (id: string) => `/sprints/${id}`,
         activate: (id: string) => `/sprints/${id}/activate`,
         complete: (id: string) => `/sprints/${id}/complete`,
+        members: (id: string) => `/sprints/${id}/members`,
     },
     tasks: {
         list: (sprintId: string) => `/sprints/${sprintId}/tasks`,

@@ -51,3 +51,9 @@ export interface ProjectsListFiltersInterface extends ListParams {
     created_by?: string;
     deleted?: 0 | 1;
 }
+
+/** `GET /projects/{id}/members` row. */
+export interface ProjectMemberInterface {
+    id: string;
+    user: UserBrief;
+}

@@ -3,14 +3,15 @@ import { Archive, ArrowLeft, FolderKanban, Plus } from "lucide-react";
 import { Button } from "@/atoms";
 import { EmptyState, Pagination, QueryBoundary } from "@/components";
 import { PageHeader } from "@/layouts";
-import { ProjectCard, ProjectFormModal } from "@/components/modules/projects";
+import { ProjectCard, ProjectFormModal, ProjectMembersModal } from "@/components/modules/projects";
 import { ProjectsSkeleton } from "@/components/skeletons";
-import { t, useProjectForm, useProjectsPage } from "@/hooks";
+import { t, useProjectForm, useProjectMembers, useProjectsPage } from "@/hooks";
 import { SprintsView } from "@/views/sprints";
 
 export const ProjectsView = () => {
     const page = useProjectsPage();
     const form = useProjectForm({ editTarget: page.editTarget, isOpen: page.isFormOpen, onSaved: page.onSaved });
+    const members = useProjectMembers(page.membersProject?.id, page.setMemberCount);
 
     if (page.openedProject) {
         return (
@@ -67,6 +68,7 @@ export const ProjectsView = () => {
                             onDelete={() => page.remove(project)}
                             onStatusChange={(status) => page.changeStatus(project, status)}
                             onOpenSprints={() => page.openProject(project)}
+                            onOpenMembers={() => page.openMembers(project)}
                             isDeleted={page.showDeleted}
                             onRestore={page.canRestore ? () => page.restore(project) : undefined}
                         />
@@ -77,6 +79,7 @@ export const ProjectsView = () => {
             </QueryBoundary>
 
             <ProjectFormModal open={page.isFormOpen} onClose={page.closeForm} form={form} />
+            <ProjectMembersModal project={page.membersProject} onClose={page.closeMembers} members={members} />
         </div>
     );
 };

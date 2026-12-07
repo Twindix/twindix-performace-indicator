@@ -8,12 +8,17 @@ export const projectsConstants = {
         updateFailed: "Failed to update project.",
         deleteFailed: "Failed to delete project.",
         restoreFailed: "Failed to restore project.",
+        membersFetchFailed: "Failed to load the project members.",
+        addMemberFailed: "Failed to add the member.",
+        removeMemberFailed: "Failed to remove the member.",
     },
     messages: {
         createSuccess: "Project created.",
         updateSuccess: "Project updated.",
         deleteSuccess: "Project deleted.",
         restoreSuccess: "Project restored.",
+        addMemberSuccess: "Member added.",
+        removeMemberSuccess: "Member removed.",
     },
 };
 

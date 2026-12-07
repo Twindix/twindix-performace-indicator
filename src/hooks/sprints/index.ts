@@ -6,3 +6,4 @@ export { useActivateSprint } from "./use-activate-sprint";
 export { useSprintsPage } from "./use-sprints-page";
 export { useSprintForm } from "./forms/use-sprint-form";
 export { useCompleteSprint } from "./use-complete-sprint";
+export { useSprintMembers } from "./use-sprint-members";

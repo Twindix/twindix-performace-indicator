@@ -8,6 +8,7 @@ export const sprintsConstants = {
         deleteFailed: "Failed to delete sprint.",
         activateFailed: "Failed to activate sprint.",
         completeFailed: "Failed to complete sprint.",
+        membersFetchFailed: "Failed to load the sprint members.",
     },
     messages: {
         createSuccess: "Sprint created successfully.",

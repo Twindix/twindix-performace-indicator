@@ -6,7 +6,7 @@ import { buttonsConstants, PROJECT_STATUS_BADGES, PROJECT_STATUSES } from "@/con
 import { t } from "@/hooks";
 import type { ProjectCardProps } from "@/interfaces";
 
-export const ProjectCard = ({ project, canEdit, canDelete, onEdit, onDelete, onStatusChange, onOpenSprints, isDeleted = false, onRestore }: ProjectCardProps) => (
+export const ProjectCard = ({ project, canEdit, canDelete, onEdit, onDelete, onStatusChange, onOpenSprints, onOpenMembers, isDeleted = false, onRestore }: ProjectCardProps) => (
     <EntityCard
         title={project.name}
         leading={
@@ -41,9 +41,14 @@ export const ProjectCard = ({ project, canEdit, canDelete, onEdit, onDelete, onS
         footer={isDeleted ? (
             onRestore && <Button size="sm" variant="outline" className="gap-1.5 w-full" icon={RotateCcw} iconClassName="h-3.5 w-3.5" onClick={onRestore}>{t("Restore")}</Button>
         ) : (
-            <Button size="sm" className="gap-1.5 w-full" icon={BarChart3} iconClassName="h-3.5 w-3.5" onClick={onOpenSprints}>
-                {t("Sprints")}
-            </Button>
+            <>
+                <Button size="sm" className="flex-1 gap-1.5" icon={BarChart3} iconClassName="h-3.5 w-3.5" onClick={onOpenSprints}>
+                    {t("Sprints")}
+                </Button>
+                <Button size="sm" variant="outline" className="flex-1 gap-1.5" icon={Users} iconClassName="h-3.5 w-3.5" onClick={onOpenMembers}>
+                    {t("Members")}
+                </Button>
+            </>
         )}
     >
         {project.description && <p className="text-xs text-text-muted line-clamp-2">{project.description}</p>}

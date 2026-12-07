@@ -7,4 +7,5 @@ export const projectsPolicy = {
     edit:   (ctx: Ctx) => isAdmin(ctx),
     delete: (ctx: Ctx) => isAdmin(ctx),
     restore: (ctx: Ctx) => isAdmin(ctx),
+    manageMembers: (ctx: Ctx) => isAdmin(ctx),
 };

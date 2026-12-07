@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import { Button } from "@/atoms";
 import { EmptyState, Pagination, QueryBoundary } from "@/components";
 import { PageHeader } from "@/layouts";
-import { CompleteSprintModal, SprintCard, SprintFormModal } from "@/components/modules/sprints";
+import { CompleteSprintModal, SprintCard, SprintFormModal, SprintMembersModal } from "@/components/modules/sprints";
 import { SprintsSkeleton } from "@/components/skeletons";
-import { t, useSprintForm, useSprintsPage } from "@/hooks";
+import { t, useSprintForm, useSprintMembers, useSprintsPage } from "@/hooks";
 
 export const SprintsView = ({ headerTop }: { headerTop?: ReactNode }) => {
     const page = useSprintsPage();
     const form = useSprintForm({ editTarget: page.editTarget, isOpen: page.isFormOpen, onSaved: page.onSaved });
+    const members = useSprintMembers(page.membersSprint?.id);
 
     return (
         <div className="flex-1 flex flex-col">
@@ -47,6 +48,7 @@ export const SprintsView = ({ headerTop }: { headerTop?: ReactNode }) => {
                             onComplete={() => page.openComplete(sprint)}
                             onDelete={() => page.remove(sprint)}
                             onOpenTasks={() => page.openTasks(sprint)}
+                            onOpenMembers={() => page.openMembers(sprint)}
                         />
                     ))}
                 </div>
@@ -55,6 +57,7 @@ export const SprintsView = ({ headerTop }: { headerTop?: ReactNode }) => {
             </QueryBoundary>
 
             <SprintFormModal open={page.isFormOpen} onClose={page.closeForm} form={form} />
+            <SprintMembersModal sprint={page.membersSprint} onClose={page.closeMembers} members={members} />
 
             <CompleteSprintModal
                 sprint={page.completingSprint}

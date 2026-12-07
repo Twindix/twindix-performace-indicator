@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { useAddTaskForm, useAnalysisPage, useProjectForm, useSprintForm, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
+import type { useAddTaskForm, useAnalysisPage, useProjectForm, useProjectMembers, useSprintForm, useSprintMembers, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
 import type { AnalysisBySection, AnalysisSection, ProjectInterface, RoleTier, SprintInterface, TaskEventInterface, TaskInterface, UserInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
 
 /* from components/modules/projects/project-card.tsx */
@@ -11,6 +11,7 @@ export interface ProjectCardProps {
     onDelete: () => void;
     onStatusChange: (status: ProjectInterface["status"]) => void;
     onOpenSprints: () => void;
+    onOpenMembers: () => void;
     /** Shown in the deleted-projects view: only Restore is offered. */
     isDeleted?: boolean;
     onRestore?: () => void;
@@ -28,6 +29,7 @@ export interface SprintCardProps {
     onComplete: () => void;
     onDelete: () => void;
     onOpenTasks: () => void;
+    onOpenMembers: () => void;
 }
 
 /* from components/modules/tasks/task-list.tsx */
@@ -153,4 +155,18 @@ export interface AnalysisPanelProps {
 
 export interface AnalysisSectionViewProps {
     data: AnalysisBySection[AnalysisSection];
+}
+
+/* from components/modules/projects/project-members-modal.tsx */
+export interface ProjectMembersModalProps {
+    project: ProjectInterface | null;
+    onClose: () => void;
+    members: ReturnType<typeof useProjectMembers>;
+}
+
+/* from components/modules/sprints/sprint-members-modal.tsx */
+export interface SprintMembersModalProps {
+    sprint: SprintInterface | null;
+    onClose: () => void;
+    members: ReturnType<typeof useSprintMembers>;
 }

@@ -1,3 +1,4 @@
+import type { UserBrief } from "@/interfaces/common";
 export type SprintStatus = "planned" | "active" | "on_hold" | "completed" | "archived";
 
 export interface SprintTaskSummaryInterface {
@@ -37,4 +38,13 @@ export interface CompleteSprintResultInterface {
     sprint: SprintInterface;
     carried_over: number;
     closed: number;
+}
+
+/** `GET /sprints/{id}/members`: someone with at least one task in the sprint, and their counts there. */
+export interface SprintMemberInterface {
+    user: UserBrief;
+    tasks_total: number;
+    tasks_open: number;
+    tasks_done: number;
+    tasks_not_done: number;
 }

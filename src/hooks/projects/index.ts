@@ -8,3 +8,4 @@ export { useProjectsPage } from "./use-projects-page";
 export { useProjectForm } from "./forms/use-project-form";
 export { useReadOnlyScope } from "./use-read-only-scope";
 export { useRestoreProject } from "./use-restore-project";
+export { useProjectMembers } from "./use-project-members";

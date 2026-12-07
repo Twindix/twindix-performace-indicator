@@ -6,7 +6,7 @@ import { invalidateCachedList } from "@/hooks/shared/use-session-cached-list";
 import { setActiveProject, useAppDispatch } from "@/store";
 
 import { usePermissions } from "../permissions";
-import { useCrudModals } from "../shared";
+import { useCrudModals, useTarget } from "../shared";
 import { useDeleteProject } from "./use-delete-project";
 import { useProjectsList } from "./use-projects-list";
 import { useRestoreProject } from "./use-restore-project";
@@ -15,7 +15,7 @@ import { useUpdateProject } from "./use-update-project";
 /**
  * Everything the Projects page does: the list (or, for admins, the deleted projects), the
  * create/edit modal, status changes, delete (the backend asks first when needed), restore,
- * and opening a project's sprints.
+ * opening a project's sprints, and its members window.
  */
 export const useProjectsPage = () => {
     const p = usePermissions();
@@ -27,6 +27,7 @@ export const useProjectsPage = () => {
     const { deleteHandler } = useDeleteProject();
     const { restoreHandler } = useRestoreProject();
     const [openedProject, setOpenedProject] = useState<ProjectInterface | null>(null);
+    const membersOf = useTarget<ProjectInterface>();
 
     /** Pickers and the topbar read the lite list; keep it in step with changes here. */
     const refreshLookups = () => invalidateCachedList(LOOKUP_CACHE_KEYS.projectsLite);
@@ -60,6 +61,11 @@ export const useProjectsPage = () => {
         }
     };
 
+    /** Keep the card's member count in step with adds and removes in the members window. */
+    const setMemberCount = (count: number) => {
+        if (membersOf.target) list.patchProjectLocal({ ...membersOf.target, member_count: count });
+    };
+
     const openProject = (project: ProjectInterface) => {
         dispatch(setActiveProject(project.id));
         setOpenedProject(project);
@@ -77,6 +83,10 @@ export const useProjectsPage = () => {
         openedProject,
         openProject,
         closeProject: () => setOpenedProject(null),
+        membersProject: membersOf.target,
+        openMembers: membersOf.open,
+        closeMembers: membersOf.close,
+        setMemberCount,
         canCreate: p.projects.create(),
         canEdit: p.projects.edit(),
         canDelete: p.projects.delete(),
