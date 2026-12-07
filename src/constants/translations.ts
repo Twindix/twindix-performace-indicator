@@ -86,7 +86,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
 
     // Blocker view
     "All Statuses": { en: "All Statuses", ar: "جميع الحالات" },
-    "All Types": { en: "All Types", ar: "جميع الأنواع" },
     "Unassigned": { en: "Unassigned", ar: "غير مُسند" },
     "High": { en: "High", ar: "عالي" },
     "Medium": { en: "Medium", ar: "متوسط" },
@@ -203,8 +202,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Add Task": { en: "Add Task", ar: "إضافة مهمة" },
     "Create Task": { en: "Create Task", ar: "إنشاء مهمة" },
     "Search tasks...": { en: "Search tasks...", ar: "البحث في المهام..." },
-    "Bug": { en: "Bug", ar: "خلل" },
-    "Feature": { en: "Feature", ar: "ميزة" },
     "Set Status": { en: "Set Status", ar: "تعيين الحالة" },
     "Change Status": { en: "Change Status", ar: "تغيير الحالة" },
 

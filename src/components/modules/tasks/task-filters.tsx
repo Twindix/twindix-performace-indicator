@@ -2,7 +2,7 @@ import { Filter, Plus, Search } from "lucide-react";
 
 import { Button, Card, CardContent, Input } from "@/atoms";
 import { Combobox, FilterSelect } from "@/components";
-import { ALL_FILTER, buttonsConstants, TASK_PRIORITY_FILTER_OPTIONS, TASK_STATUS_FILTER_OPTIONS, TASK_TYPE_FILTER_OPTIONS } from "@/constants";
+import { ALL_FILTER, buttonsConstants, TASK_PRIORITY_FILTER_OPTIONS, TASK_STATUS_FILTER_OPTIONS } from "@/constants";
 import { t } from "@/hooks";
 import type { TaskFiltersProps } from "@/interfaces";
 
@@ -34,7 +34,6 @@ export const TaskFilters = ({ page }: TaskFiltersProps) => (
                         options={page.users.map((u) => ({ value: u.id, label: u.full_name }))}
                         triggerClassName="w-[150px]"
                     />
-                    <FilterSelect value={page.filters.type} onValueChange={(v) => page.setFilter("type", v)} allLabel="All Types" options={TASK_TYPE_FILTER_OPTIONS} placeholder={t("Type")} className="w-[120px]" />
 
                     {page.isFiltered && (
                         <Button variant="link" size="sm" className="h-auto px-0 text-xs text-text-muted hover:text-text-dark underline" onClick={page.clearFilters}>

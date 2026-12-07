@@ -32,13 +32,9 @@ export const TASK_PRIORITY_OPTIONS = [
 
 export const TASK_STATUS_FILTER_OPTIONS = TASK_STATUSES.map(({ status, label }) => ({ value: status, label }));
 export const TASK_PRIORITY_FILTER_OPTIONS = TASK_PRIORITY_OPTIONS.map(({ value, label }) => ({ value, label }));
-export const TASK_TYPE_FILTER_OPTIONS = [
-    { value: "feature", label: "Feature" },
-    { value: "bug", label: "Bug" },
-] as const;
 
 /** Filters on the Tasks page (each "all" by default). */
-export const TASK_FILTER_KEYS = ["status", "priority", "type", "assigned_to"] as const;
+export const TASK_FILTER_KEYS = ["status", "priority", "assigned_to"] as const;
 export const TASK_PRIORITY_VARIANT: Record<string, "error" | "warning" | "default" | "secondary"> = {
     [TaskPriority.Critical]: "error",
     [TaskPriority.High]: "warning",

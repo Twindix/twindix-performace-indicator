@@ -71,7 +71,6 @@ export type TaskListResponseInterface = Paginated<TaskSummaryInterface>;
 export interface TaskListParamsInterface extends ListParams {
     status?: string;
     priority?: string;
-    type?: string;
     assigned_to?: string;
     open?: 0 | 1;
     overdue?: 0 | 1;
