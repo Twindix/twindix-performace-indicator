@@ -10,7 +10,7 @@ export const TASK_STATUSES = [
     { status: "not_done", label: "Not Done", color: "bg-error" },
 ] as const;
 
-/** Allowed status moves. `forward` moves are open to the assignee; `back` moves (and reopening) are admin-only. */
+/** Allowed status moves. `forward` moves are open to a task's assignees; `back` moves (and reopening) need an assigned admin. */
 export const TASK_STATUS_MOVES: Record<TaskStatus, { forward: TaskStatus[]; back: TaskStatus[] }> = {
     archive: { forward: ["ready"], back: [] },
     ready: { forward: ["in_progress"], back: ["archive"] },
