@@ -58,6 +58,7 @@ export const tasksConstants = {
         deleteSuccess: "Task deleted.",
         movedSuccess: "Task moved to the other sprint.",
         requirementsBeforeDone: "Tick every requirement before marking the task done.",
+        notRunning: "A task moves to ready or in progress only while its project and its sprint are both active.",
     },
 };
 

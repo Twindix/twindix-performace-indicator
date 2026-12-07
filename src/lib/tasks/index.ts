@@ -34,6 +34,12 @@ export const toIsoWithTimezone = (local: string): string | undefined => (local ?
 export const groupTasksByStatus = (tasks: TaskInterface[]) =>
     TASK_STATUSES.map((status) => ({ status, tasks: tasks.filter((task) => getTaskStatusMeta(task.status).status === status.status) }));
 
-/** Why a move can't be made yet (a translation key), or null: `done` needs every requirement ticked, for admins too. */
-export const getStatusMoveBlocker = (task: TaskInterface, to: TaskStatus): string | null =>
-    to === "done" && (task.requirements ?? []).some((r) => !r.is_done) ? tasksConstants.messages.requirementsBeforeDone : null;
+/**
+ * Why a move can't be made yet (a translation key or the backend's text), or null. The backend marks a
+ * task `is_blocked` while it can't be made ready or started; `done` needs every requirement ticked, for admins too.
+ */
+export const getStatusMoveBlocker = (task: TaskInterface, to: TaskStatus): string | null => {
+    if ((to === "ready" || to === "in_progress") && task.is_blocked) return task.blocked_reason || tasksConstants.messages.notRunning;
+    if (to === "done" && (task.requirements ?? []).some((r) => !r.is_done)) return tasksConstants.messages.requirementsBeforeDone;
+    return null;
+};

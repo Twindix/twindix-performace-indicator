@@ -27,6 +27,10 @@ export interface TaskInterface extends TaskSummaryInterface {
     started_at?: string | null;
     /** When finished; cleared on reopen. */
     completed_at?: string | null;
+    /** True while the task can't move to ready or in progress (its project or sprint isn't active). */
+    is_blocked?: boolean;
+    /** Why, from the backend; shown under the status buttons. */
+    blocked_reason?: string | null;
     requirements?: RequirementInterface[];
     created_at?: string;
     updated_at?: string;
