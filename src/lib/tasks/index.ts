@@ -1,4 +1,4 @@
-import { FINISHED_TASK_STATUSES, TASK_STATUS_MOVES, TASK_STATUSES } from "@/constants/tasks";
+import { FINISHED_TASK_STATUSES, TASK_STATUS_MOVES, TASK_STATUSES, tasksConstants } from "@/constants/tasks";
 import type { TaskInterface, TaskStatus } from "@/interfaces";
 
 /** Label and colour for a task status; unknown or missing statuses fall back to Archive. */
@@ -13,19 +13,14 @@ export const isTaskNotStartedYet = (task: Pick<TaskInterface, "start_time">): bo
 
 /**
  * The status moves this user may make (guide section 5): admins any allowed move, the assignee
- * forward only. `done` also needs every requirement ticked, and an assignee can't make a
- * scheduled task ready before its start time. The backend still enforces all of this.
+ * forward only, and an assignee can't make a scheduled task ready before its start time.
+ * The backend still enforces all of this.
  */
 export const getAllowedStatusMoves = (task: TaskInterface, { isAdmin, isAssignee }: { isAdmin: boolean; isAssignee: boolean }): TaskStatus[] => {
     const moves = TASK_STATUS_MOVES[task.status];
     if (!moves) return [];
     const allowed = isAdmin ? [...moves.forward, ...moves.back] : isAssignee ? moves.forward : [];
-    const requirements = task.requirements ?? [];
-    return allowed.filter((to) => {
-        if (to === "done" && requirements.some((r) => !r.is_done)) return false;
-        if (to === "ready" && !isAdmin && isTaskNotStartedYet(task)) return false;
-        return true;
-    });
+    return allowed.filter((to) => !(to === "ready" && !isAdmin && isTaskNotStartedYet(task)));
 };
 
 /** A local "YYYY-MM-DDTHH:mm" from the date-time picker as ISO 8601 in UTC (the backend needs a timezone). */
@@ -34,3 +29,7 @@ export const toIsoWithTimezone = (local: string): string | undefined => (local ?
 /** Splits tasks into one group per status, in flow order; every status gets a group, even when empty. */
 export const groupTasksByStatus = (tasks: TaskInterface[]) =>
     TASK_STATUSES.map((status) => ({ status, tasks: tasks.filter((task) => getTaskStatusMeta(task.status).status === status.status) }));
+
+/** Why a move can't be made yet (a translation key), or null: `done` needs every requirement ticked, for admins too. */
+export const getStatusMoveBlocker = (task: TaskInterface, to: TaskStatus): string | null =>
+    to === "done" && (task.requirements ?? []).some((r) => !r.is_done) ? tasksConstants.messages.requirementsBeforeDone : null;

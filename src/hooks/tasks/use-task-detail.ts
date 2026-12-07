@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { READ_ONLY_STATUSES, TASK_STATUS_MOVES } from "@/constants";
 import type { RequirementInterface, TaskStatus, UseTaskDetailArgs } from "@/interfaces";
 import { runOptimistic } from "@/lib/api";
-import { getAllowedStatusMoves, getTaskStatusMeta, isTaskFinished } from "@/lib/tasks";
+import { getAllowedStatusMoves, getStatusMoveBlocker, getTaskStatusMeta, isTaskFinished } from "@/lib/tasks";
 import { useAppSelector } from "@/store";
 
 import { usePermissions } from "../permissions";
@@ -124,6 +124,7 @@ export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onCl
             status: to,
             label: getTaskStatusMeta(to).label,
             direction: task && TASK_STATUS_MOVES[task.status].forward.includes(to) ? "forward" as const : "back" as const,
+            blockedReason: task ? getStatusMoveBlocker(task, to) : null,
         })),
         /** Moves the task on, then closes the window once the change is saved. */
         moveTo: async (to: TaskStatus) => { if (task && await moveTask(task, to)) onClose(); },

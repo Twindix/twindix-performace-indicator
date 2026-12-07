@@ -47,6 +47,8 @@ export const TaskDetailModal = ({ task, onClose, detail }: TaskDetailModalProps)
                                 size="sm"
                                 variant={move.direction === "forward" ? "default" : "outline"}
                                 onClick={() => detail.moveTo(move.status)}
+                                disabled={!!move.blockedReason}
+                                title={move.blockedReason ? t(move.blockedReason) : undefined}
                                 className="gap-1.5"
                             >
                                 {move.direction === "back" && <ArrowLeft className="h-3.5 w-3.5" />}
@@ -56,6 +58,9 @@ export const TaskDetailModal = ({ task, onClose, detail }: TaskDetailModalProps)
                         ))}
                     </div>
                 </div>
+                {detail.statusMoves.filter((move) => move.blockedReason).map((move) => (
+                    <p key={move.status} className="mt-1.5 text-xs text-text-muted">{t(move.blockedReason!)}</p>
+                ))}
 
                 {/* Details */}
                 <div className="grid grid-cols-2 gap-4 mt-4 pb-4 border-b border-border">

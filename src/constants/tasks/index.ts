@@ -57,6 +57,7 @@ export const tasksConstants = {
         updateSuccess: "Task updated.",
         deleteSuccess: "Task deleted.",
         movedSuccess: "Task moved to the other sprint.",
+        requirementsBeforeDone: "Tick every requirement before marking the task done.",
     },
 };
 

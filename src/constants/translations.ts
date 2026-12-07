@@ -357,6 +357,7 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Failed to update user.": { en: "Failed to update user.", ar: "فشل تحديث المستخدم." },
     "Failed to update your profile.": { en: "Failed to update your profile.", ar: "فشل تحديث ملفك الشخصي." },
     "Forgot password?": { en: "Forgot password?", ar: "نسيت كلمة المرور؟" },
+    "Tick every requirement before marking the task done.": { en: "Tick every requirement before marking the task done.", ar: "أكمل كل المتطلبات قبل تحديد المهمة كمنجزة." },
     "Hide history": { en: "Hide history", ar: "إخفاء السجل" },
     "How the team's work is going": { en: "How the team's work is going", ar: "كيف يسير عمل الفريق" },
     "If this email has an account, a reset link is on its way.": { en: "If this email has an account, a reset link is on its way.", ar: "إذا كان لهذا البريد حساب، فرابط إعادة التعيين في الطريق إليه." },
