@@ -3,7 +3,7 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     // Brand
     "Twindix": { en: "Twindix", ar: "توينديكس" },
     "Performance Indicator": { en: "Performance Indicator", ar: "مؤشر الأداء" },
-    "Twindix Performance Indicator v0.1": { en: "Twindix Performance Indicator v0.1", ar: "توينديكس مؤشر الأداء v0.1" },
+    "Twindix Performance Indicator v3.4": { en: "Twindix Performance Indicator v3.4", ar: "توينديكس مؤشر الأداء v3.4" },
 
     // Sidebar
     "Dashboard": { en: "Dashboard", ar: "لوحة التحكم" },
