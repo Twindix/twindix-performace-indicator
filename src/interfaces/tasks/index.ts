@@ -3,6 +3,7 @@ import type { UserBrief } from "@/interfaces/common";
 
 export type TaskStatus = "archive" | "ready" | "in_progress" | "done" | "not_done";
 export type TaskPriorityValue = "low" | "medium" | "high" | "critical";
+export type TaskBlockedReason = "project_not_active" | "sprint_not_active";
 
 /** `GET /sprints/{id}/tasks` row. */
 export interface TaskSummaryInterface {
@@ -13,6 +14,9 @@ export interface TaskSummaryInterface {
     priority: TaskPriorityValue;
     assignee: UserBrief | null;
     dead_time_status: "overdue" | "approaching" | null;
+    /** True while the task's project or sprint isn't active: it can't move to ready or in progress. */
+    blocked?: boolean;
+    blocked_reason?: TaskBlockedReason | null;
 }
 
 /** `GET /tasks/{id}`: the summary plus every field. List rows only have the summary ones. */
@@ -27,10 +31,6 @@ export interface TaskInterface extends TaskSummaryInterface {
     started_at?: string | null;
     /** When finished; cleared on reopen. */
     completed_at?: string | null;
-    /** True while the task can't move to ready or in progress (its project or sprint isn't active). */
-    is_blocked?: boolean;
-    /** Why, from the backend; shown under the status buttons. */
-    blocked_reason?: string | null;
     requirements?: RequirementInterface[];
     created_at?: string;
     updated_at?: string;

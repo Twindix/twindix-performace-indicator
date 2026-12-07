@@ -1,5 +1,5 @@
 import { TaskPriority } from "@/enums";
-import type { AddTaskFormState, TaskStatus } from "@/interfaces";
+import type { AddTaskFormState, TaskBlockedReason, TaskStatus } from "@/interfaces";
 
 /** Task statuses in flow order (guide section 5). */
 export const TASK_STATUSES = [
@@ -89,4 +89,10 @@ export const TASK_EVENT_REASONS: Record<string, string> = {
     user_deleted: "Assignee deleted",
     removed_from_project: "Assignee removed from project",
     sprint_completed: "Sprint completed",
+};
+
+/** Why a task is blocked (`blocked_reason`), as shown under its status buttons (translation keys). */
+export const TASK_BLOCKED_REASONS: Record<TaskBlockedReason, string> = {
+    project_not_active: "Activate the project before starting work on its tasks.",
+    sprint_not_active: "Activate the sprint before starting work on its tasks.",
 };

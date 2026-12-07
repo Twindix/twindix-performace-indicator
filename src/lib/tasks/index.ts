@@ -1,4 +1,4 @@
-import { FINISHED_TASK_STATUSES, TASK_STATUS_MOVES, TASK_STATUSES, tasksConstants } from "@/constants/tasks";
+import { FINISHED_TASK_STATUSES, TASK_BLOCKED_REASONS, TASK_STATUS_MOVES, TASK_STATUSES, tasksConstants } from "@/constants/tasks";
 import type { TaskInterface, TaskStatus } from "@/interfaces";
 
 /** Label and colour for a task status; unknown or missing statuses fall back to Archive. */
@@ -35,11 +35,11 @@ export const groupTasksByStatus = (tasks: TaskInterface[]) =>
     TASK_STATUSES.map((status) => ({ status, tasks: tasks.filter((task) => getTaskStatusMeta(task.status).status === status.status) }));
 
 /**
- * Why a move can't be made yet (a translation key or the backend's text), or null. The backend marks a
- * task `is_blocked` while it can't be made ready or started; `done` needs every requirement ticked, for admins too.
+ * Why a move can't be made yet (a translation key), or null. The backend marks a task `blocked` while its
+ * project or sprint isn't active, and it can't be made ready or started; `done` needs every requirement ticked, for admins too.
  */
 export const getStatusMoveBlocker = (task: TaskInterface, to: TaskStatus): string | null => {
-    if ((to === "ready" || to === "in_progress") && task.is_blocked) return task.blocked_reason || tasksConstants.messages.notRunning;
+    if ((to === "ready" || to === "in_progress") && task.blocked) return task.blocked_reason ? TASK_BLOCKED_REASONS[task.blocked_reason] : tasksConstants.messages.notRunning;
     if (to === "done" && (task.requirements ?? []).some((r) => !r.is_done)) return tasksConstants.messages.requirementsBeforeDone;
     return null;
 };

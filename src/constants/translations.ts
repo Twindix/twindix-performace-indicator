@@ -356,6 +356,8 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Failed to update your profile.": { en: "Failed to update your profile.", ar: "فشل تحديث ملفك الشخصي." },
     "Forgot password?": { en: "Forgot password?", ar: "نسيت كلمة المرور؟" },
     "A task moves to ready or in progress only while its project and its sprint are both active.": { en: "A task moves to ready or in progress only while its project and its sprint are both active.", ar: "لا يمكن نقل المهمة إلى «جاهزة» أو «قيد التنفيذ» إلا عندما يكون المشروع والسبرنت نشطين." },
+    "Activate the project before starting work on its tasks.": { en: "Activate the project before starting work on its tasks.", ar: "فعّل المشروع أولاً لبدء العمل على مهامه." },
+    "Activate the sprint before starting work on its tasks.": { en: "Activate the sprint before starting work on its tasks.", ar: "فعّل السبرنت أولاً لبدء العمل على مهامه." },
     "Tick every requirement before marking the task done.": { en: "Tick every requirement before marking the task done.", ar: "أكمل كل المتطلبات قبل تحديد المهمة كمنجزة." },
     "Hide history": { en: "Hide history", ar: "إخفاء السجل" },
     "How the team's work is going": { en: "How the team's work is going", ar: "كيف يسير عمل الفريق" },
