@@ -20,7 +20,6 @@ export interface TaskInterface extends TaskSummaryInterface {
     sprint_id?: string;
     description?: string | null;
     type?: string | null;
-    story_points?: number | null;
     estimated_hours?: number | null;
     start_time?: string | null;
     dead_time?: string | null;
@@ -53,7 +52,6 @@ export interface RequirementInterface {
 
 export interface TaskStatsInterface {
     total_tasks: number;
-    story_points: { used: number; total: number };
     counts: Record<TaskStatus, number>;
 }
 
@@ -88,7 +86,6 @@ export interface CreateTaskPayloadInterface {
     description?: string;
     priority?: TaskPriorityValue;
     type?: string;
-    story_points?: number;
     start_time?: string;
     dead_time?: string;
     requirements?: string[];

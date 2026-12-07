@@ -98,8 +98,6 @@ export const useTasksPage = () => {
         addTaskLocal: list.addTaskLocal,
         totals: {
             tasks: stats?.total_tasks ?? list.tasks.length,
-            donePoints: stats?.story_points.used ?? 0,
-            totalPoints: stats?.story_points.total ?? 0,
         },
         users,
         filters: filters.filters,

@@ -30,8 +30,6 @@ export const TasksView = () => {
                 actions={
                     <div className="flex items-center gap-2 text-sm text-text-secondary">
                         <span><strong className="text-text-dark">{page.totals.tasks}</strong> {t("tasks")}</span>
-                        <span className="text-border">|</span>
-                        <span><strong className="text-text-dark">{page.totals.donePoints}</strong>/{page.totals.totalPoints} {t("pts")}</span>
                     </div>
                 }
             />

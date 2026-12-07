@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, ArrowRight, CalendarClock, Circle, ClipboardList, History, Layers, Trash2, User } from "lucide-react";
+import { Activity, ArrowLeft, ArrowRight, CalendarClock, Circle, ClipboardList, History, Trash2, User } from "lucide-react";
 
 import { Badge, Button, InfoItem } from "@/atoms";
 import { Alert, ConfirmModal, Modal, ModalContent, ModalDescription, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, UserAvatar } from "@/components";
@@ -68,7 +68,6 @@ export const TaskDetailModal = ({ task, onClose, detail }: TaskDetailModalProps)
                             <span className="text-sm font-medium text-text-muted">{t("Unassigned")}</span>
                         )}
                     </InfoItem>
-                    <InfoItem icon={Layers} label={t("Story Points")}><p className={valueClass}>{task.story_points ?? "—"}</p></InfoItem>
                     <InfoItem icon={ClipboardList} label={t("Task Number")}><p className={valueClass}>{task.task_number ?? task.id}</p></InfoItem>
                     <InfoItem icon={Circle} label={t("Created")}><p className={valueClass}>{task.created_at ? formatDate(task.created_at) : "—"}</p></InfoItem>
                     <InfoItem icon={Activity} label={t("Status")}>

@@ -2,7 +2,7 @@ import { tasksService } from "@/services";
 
 import { useQueryAction } from "../shared";
 
-/** Task totals and story points for a sprint. */
+/** Task totals for a sprint. */
 export const useTaskStats = (sprintId: string) => {
     const { data, refetch } = useQueryAction(
         () => tasksService.statsHandler(sprintId),

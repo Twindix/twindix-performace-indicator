@@ -28,7 +28,6 @@ export const TaskCard = ({ task, onSelect }: TaskCardProps) => {
                     {reqs.length > 0 && (
                         <span className="flex items-center gap-1"><ListChecks className="h-3 w-3" />{reqsDone}/{reqs.length}</span>
                     )}
-                    {task.story_points != null && <span>{task.story_points} {t("pts")}</span>}
                     {task.estimated_hours ? <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{task.estimated_hours}h</span> : null}
                 </div>
                 {task.assignee ? (
