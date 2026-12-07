@@ -19,5 +19,5 @@ export { sidebarItems } from "./sidebar";
 export { TRANSLATIONS } from "./translations";
 export { ALL_FILTER } from "./filters";
 export { storageKeys } from "./storage";
-export { API_ERROR_CODES, CONFIRMATION_DECLINED_CODE, MAX_PER_PAGE, NETWORK_ERROR_CODE, SESSION_ENDING_CODES } from "./api";
+export { API_ERROR_CODES, CONFIRMATION_DECLINED_CODE, LOOKUP_CACHE_KEYS, MAX_PER_PAGE, NETWORK_ERROR_CODE, SESSION_ENDING_CODES } from "./api";
 export { ANALYSIS_DEFAULT_RANGE_DAYS, ANALYSIS_TABS } from "./analysis";

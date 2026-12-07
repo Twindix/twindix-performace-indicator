@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { LOOKUP_CACHE_KEYS } from "@/constants";
 import type { ProjectInterface } from "@/interfaces";
 import { invalidateCachedList } from "@/hooks/shared/use-session-cached-list";
 import { setActiveProject, useAppDispatch } from "@/store";
@@ -28,7 +29,7 @@ export const useProjectsPage = () => {
     const [openedProject, setOpenedProject] = useState<ProjectInterface | null>(null);
 
     /** Pickers and the topbar read the lite list; keep it in step with changes here. */
-    const refreshLookups = () => invalidateCachedList("projects.lite");
+    const refreshLookups = () => invalidateCachedList(LOOKUP_CACHE_KEYS.projectsLite);
 
     const onSaved = (project: ProjectInterface, created: boolean) => {
         if (created) list.prependProjectLocal(project);

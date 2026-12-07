@@ -28,3 +28,9 @@ export const CONFIRMATION_DECLINED_CODE = "CONFIRMATION_DECLINED";
 
 /** Largest page the backend accepts; used where a screen needs "everything" (pickers). */
 export const MAX_PER_PAGE = 100;
+
+/** Keys of the shared lookup lists (pickers). Changes that affect a list invalidate its key. */
+export const LOOKUP_CACHE_KEYS = {
+    usersLite: "users.lite",
+    projectsLite: "projects.lite",
+} as const;
