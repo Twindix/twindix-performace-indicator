@@ -3,7 +3,7 @@ import { ClipboardList } from "lucide-react";
 import { Button } from "@/atoms";
 import { Alert, EmptyState, QueryBoundary } from "@/components";
 import { PageHeader } from "@/layouts";
-import { AddTaskModal, TaskDetailModal, TaskFilters, TaskList } from "@/components/modules/tasks";
+import { AddTaskModal, TaskDetailModal, TaskBoard, TaskFilters } from "@/components/modules/tasks";
 import { TasksSkeleton } from "@/components/skeletons";
 import { buttonsConstants } from "@/constants";
 import { t, useAddTaskForm, useTaskDetail, useTasksPage } from "@/hooks";
@@ -61,7 +61,7 @@ export const TasksView = () => {
                     />
                 )}
             >
-                <TaskList tasks={page.tasks} onSelect={page.openTask} />
+                <TaskBoard tasks={page.tasks} onSelect={page.openTask} />
             </QueryBoundary>
 
             <TaskDetailModal task={page.selectedTask} onClose={page.closeTask} detail={detail} />

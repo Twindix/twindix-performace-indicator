@@ -31,8 +31,13 @@ export interface SprintCardProps {
 }
 
 /* from components/modules/tasks/task-list.tsx */
-export interface TaskListProps {
+export interface TaskBoardProps {
     tasks: TaskInterface[];
+    onSelect: (task: TaskInterface) => void;
+}
+
+export interface TaskCardProps {
+    task: TaskInterface;
     onSelect: (task: TaskInterface) => void;
 }
 

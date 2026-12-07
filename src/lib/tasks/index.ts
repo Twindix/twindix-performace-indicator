@@ -30,3 +30,7 @@ export const getAllowedStatusMoves = (task: TaskInterface, { isAdmin, isAssignee
 
 /** A local "YYYY-MM-DDTHH:mm" from the date-time picker as ISO 8601 in UTC (the backend needs a timezone). */
 export const toIsoWithTimezone = (local: string): string | undefined => (local ? new Date(local).toISOString() : undefined);
+
+/** Splits tasks into one group per status, in flow order; every status gets a group, even when empty. */
+export const groupTasksByStatus = (tasks: TaskInterface[]) =>
+    TASK_STATUSES.map((status) => ({ status, tasks: tasks.filter((task) => getTaskStatusMeta(task.status).status === status.status) }));
