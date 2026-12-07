@@ -104,7 +104,7 @@ export const AddTaskModal = ({ open, onClose, members, form }: AddTaskModalProps
                         </FormField>
 
                         <FormField label={t("Dead Time")} htmlFor="deadline" icon={CalendarClock} error={getError("dead_time")}>
-                            <DateTimePicker id="deadline" value={values.deadline} onChange={(v) => setValue("deadline", v)} />
+                            <DateTimePicker id="deadline" min={values.startTime} value={values.deadline} onChange={(v) => setValue("deadline", v)} />
                         </FormField>
                     </div>
 
