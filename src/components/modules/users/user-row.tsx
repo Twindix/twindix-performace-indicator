@@ -8,11 +8,11 @@ import { isUserInactive } from "@/lib/users";
 import { cn } from "@/utils";
 import type { UserRowProps } from "@/interfaces";
 
-export const UserRow = ({ user, canEdit, onToggleActive }: UserRowProps) => {
+export const UserRow = ({ user, canEdit, onToggleActive, onOpen }: UserRowProps) => {
     const isInactive = isUserInactive(user);
 
     return (
-        <Card className={cn("hover:shadow-md transition-shadow", isInactive && "opacity-60")}>
+        <Card className={cn("cursor-pointer hover:shadow-md transition-shadow", isInactive && "opacity-60")} onClick={onOpen}>
             <CardContent className="p-4">
                 <div className="flex items-center gap-4">
                     <UserAvatar initials={user.avatar_initials} className="h-10 w-10 shrink-0" fallbackClassName="text-sm font-semibold" />
@@ -24,7 +24,8 @@ export const UserRow = ({ user, canEdit, onToggleActive }: UserRowProps) => {
                         </div>
                         {user.email && <p className="text-xs text-text-muted mt-0.5">{user.email}</p>}
                     </div>
-                    <div className="flex items-center gap-1 shrink-0">
+                    {/* Keep menu clicks from also opening the details window. */}
+                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                         <ActionsMenu
                             contentClassName="w-44"
                             items={[

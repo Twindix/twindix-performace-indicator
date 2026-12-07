@@ -13,10 +13,12 @@ export const usersConstants = {
         deleteFailed: "Failed to delete user.",
         activateFailed: "Failed to activate user.",
         deactivateFailed: "Failed to deactivate user.",
+        roleFailed: "Failed to change the role.",
     },
     messages: {
         activateSuccess: "User activated",
         deactivateSuccess: "User deactivated",
+        roleSuccess: "Role changed.",
         createSuccess: "User created.",
         updateSuccess: "User updated.",
         deleteSuccess: "User deleted.",

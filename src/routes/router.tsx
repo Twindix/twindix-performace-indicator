@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { routesData } from "@/constants";
 import { AuthLayout, DashboardLayout } from "@/layouts";
 import {
+    AnalysisView,
     DashboardView,
     ForgotPasswordView,
     ResetPasswordView,
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
                             { path: routesData.sprints, element: <SprintsView /> },
                             { path: routesData.tasks, element: <TasksView /> },
                             { path: routesData.users, element: <UsersView /> },
+                            { path: routesData.analysis, element: <AnalysisView /> },
                             { path: routesData.profile, element: <ProfileView /> },
                             { path: routesData.settings, element: <SettingsView /> },
                         ],

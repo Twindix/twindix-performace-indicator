@@ -24,3 +24,8 @@ export { InlineInput } from "./inline-input";
 export { LanguageToggle, ThemeToggle } from "./preference-toggles";
 export { Alert } from "./alert";
 export { ConfirmationHost } from "./confirmation-host";
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+export { DataTable } from "./data-table";
+export { BarList } from "./bar-list";
+export { MetricBox } from "./metric-box";
+export { SprintProgressCard } from "./sprint-progress-card";

@@ -3,8 +3,8 @@ import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 
 import { Logo } from "@/atoms";
-import { appConstants, sidebarItems } from "@/constants";
-import { t, useSettings } from "@/hooks";
+import { appConstants } from "@/constants";
+import { t, useSettings, useSidebarItems } from "@/hooks";
 import { cn } from "@/utils";
 
 import { NavItem } from "./nav-item";
@@ -12,6 +12,7 @@ import { NavItem } from "./nav-item";
 export const MobileNav = () => {
     const [open, setOpen] = useState(false);
     useSettings();
+    const navItems = useSidebarItems();
 
     // Lock body scroll when drawer is open
     useEffect(() => {
@@ -55,7 +56,7 @@ export const MobileNav = () => {
                         {/* Nav */}
                         <nav className="flex-1 overflow-y-auto p-2 scrollbar-thin">
                             <ul className="flex flex-col gap-1">
-                                {sidebarItems.map((item) => <NavItem key={item.path} item={item} onNavigate={() => setOpen(false)} />)}
+                                {navItems.map((item) => <NavItem key={item.path} item={item} onNavigate={() => setOpen(false)} />)}
                             </ul>
                         </nav>
 

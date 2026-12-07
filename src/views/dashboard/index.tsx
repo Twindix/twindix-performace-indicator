@@ -1,8 +1,8 @@
 import { Target, TrendingUp } from "lucide-react";
 
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/atoms";
-import { EmptyState, QueryBoundary, ScoreGauge } from "@/components";
-import { MetricBox, SprintProgressCard } from "@/components/modules/dashboard";
+import { EmptyState, MetricBox, QueryBoundary, ScoreGauge, SprintProgressCard } from "@/components";
+
 import { DashboardSkeleton } from "@/components/skeletons";
 import { t, useDashboard, useSettings } from "@/hooks";
 import { PageHeader } from "@/layouts";

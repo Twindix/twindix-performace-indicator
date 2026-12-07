@@ -9,3 +9,4 @@ export { UsersView } from "./users/index";
 export { ProfileView } from "./profile";
 export { SettingsView } from "./settings";
 export { NotFoundView, ServerErrorView } from "./errors";
+export { AnalysisView } from "./analysis";

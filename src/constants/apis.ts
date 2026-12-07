@@ -64,6 +64,7 @@ export const apisData = {
     },
     analytics: {
         dashboard: "/analytics/dashboard",
+        section: (section: string) => `/analytics/${section}`,
     },
     baseUrl: import.meta.env.VITE_API_URL as string,
 };

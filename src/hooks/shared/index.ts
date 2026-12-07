@@ -16,3 +16,4 @@ export { useInlineEdit } from "./use-inline-edit";
 export { useFilters } from "./use-filters";
 export { useIsActiveRoute } from "./use-is-active-route";
 export { useLanguage } from "./use-language";
+export { useTabs } from "./use-tabs";

@@ -2,8 +2,8 @@ import { ChevronLeft } from "lucide-react";
 
 import { Logo } from "@/atoms";
 import { TooltipProvider } from "@/components";
-import { appConstants, sidebarItems } from "@/constants";
-import { t, useSettings } from "@/hooks";
+import { appConstants } from "@/constants";
+import { t, useSettings, useSidebarItems } from "@/hooks";
 import { toggleSidebar, useAppDispatch, useAppSelector } from "@/store";
 import { cn } from "@/utils";
 
@@ -13,6 +13,7 @@ export const Sidebar = () => {
     const dispatch = useAppDispatch();
     const isOpen = useAppSelector((state) => state.sidebar.isOpen);
     useSettings();
+    const navItems = useSidebarItems();
 
     return (
         <aside className={cn("fixed inset-inline-start-0 top-0 z-40 flex h-screen flex-col border-e border-border bg-surface transition-all duration-300", isOpen ? "w-[var(--spacing-sidebar)]" : "w-16", "max-lg:hidden")}>
@@ -27,7 +28,7 @@ export const Sidebar = () => {
             <nav className="flex-1 overflow-y-auto p-2 scrollbar-thin">
                 <TooltipProvider delayDuration={0}>
                     <ul className="flex flex-col gap-1">
-                        {sidebarItems.map((item) => <NavItem key={item.path} item={item} collapsed={!isOpen} withTooltip />)}
+                        {navItems.map((item) => <NavItem key={item.path} item={item} collapsed={!isOpen} withTooltip />)}
                     </ul>
                 </TooltipProvider>
             </nav>

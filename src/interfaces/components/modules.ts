@@ -1,12 +1,6 @@
-import type { useAddTaskForm, useProjectForm, useSprintForm, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
-import type { ProjectInterface, RoleTier, SprintInterface, SprintProgressInterface, TaskEventInterface, TaskInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
-
-/* from components/modules/dashboard/metric-box.tsx */
-export interface MetricBoxProps {
-    label: string;
-    value: number | null;
-    suffix?: string;
-}
+import type { ReactNode } from "react";
+import type { useAddTaskForm, useAnalysisPage, useProjectForm, useSprintForm, useTaskDetail, useTasksPage, useUserForm } from "@/hooks";
+import type { AnalysisBySection, AnalysisSection, ProjectInterface, RoleTier, SprintInterface, TaskEventInterface, TaskInterface, UserInterface, UserLiteInterface, UserSummaryInterface } from "@/interfaces";
 
 /* from components/modules/projects/project-card.tsx */
 export interface ProjectCardProps {
@@ -47,6 +41,8 @@ export interface UserRowProps {
     user: UserSummaryInterface;
     canEdit: boolean;
     onToggleActive: () => void;
+    /** Opens the user details window. */
+    onOpen: () => void;
 }
 
 /* from components/modules/projects/project-form-modal.tsx */
@@ -103,11 +99,6 @@ export interface TaskHistoryProps {
     isLoading: boolean;
 }
 
-/* from components/modules/dashboard/sprint-progress-card.tsx */
-export interface SprintProgressCardProps {
-    progress: SprintProgressInterface;
-}
-
 /* from components/modules/sprints/complete-sprint-modal.tsx */
 export interface CompleteSprintModalProps {
     sprint: SprintInterface | null;
@@ -117,4 +108,36 @@ export interface CompleteSprintModalProps {
     options: { value: string; label: string }[];
     onConfirm: () => void;
     isLoading: boolean;
+}
+
+/* from components/modules/users/user-detail-modal.tsx */
+export interface UserDetailModalProps {
+    summary: UserSummaryInterface | null;
+    user: UserInterface | null;
+    isLoading: boolean;
+    onClose: () => void;
+    canChangeRole: boolean;
+    onChangeRole: (role: RoleTier) => void;
+    isChangingRole: boolean;
+    canToggleActive: boolean;
+    onToggleActive: () => void;
+}
+
+/* from components/modules/analysis */
+export interface AnalysisFiltersProps {
+    page: ReturnType<typeof useAnalysisPage>;
+}
+
+export interface AnalysisSectionProps<S extends AnalysisSection> {
+    data: AnalysisBySection[S];
+}
+
+export interface AnalysisPanelProps {
+    title: string;
+    children: ReactNode;
+    className?: string;
+}
+
+export interface AnalysisSectionViewProps {
+    data: AnalysisBySection[AnalysisSection];
 }

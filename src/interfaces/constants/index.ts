@@ -9,6 +9,8 @@ export interface SidebarItemInterface {
     path: string;
     icon: LucideIcon;
     disabled?: boolean;
+    /** Shown to admins only. */
+    adminOnly?: boolean;
 }
 
 /* from constants/status-badges.ts */

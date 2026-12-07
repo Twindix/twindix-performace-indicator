@@ -1,3 +1,4 @@
+import type { SprintProgressInterface } from "@/interfaces/dashboard";
 import type { VariantProps } from "class-variance-authority";
 import type { badgeVariants } from "@/atoms/badge";
 import type { buttonVariants } from "@/atoms/button";
@@ -419,3 +420,43 @@ export interface InlineInputProps {
     buttonClassName?: string;
 }
 
+
+/* from components/data-table.tsx */
+export interface DataTableColumn<T> {
+    header: string;
+    cell: (row: T) => ReactNode;
+    align?: "start" | "end";
+}
+
+export interface DataTableProps<T> {
+    columns: DataTableColumn<T>[];
+    rows: T[];
+    rowKey: (row: T, index: number) => string;
+    emptyLabel: string;
+}
+
+/* from components/bar-list.tsx */
+export interface BarListItem {
+    label: string;
+    value: number;
+    /** Text shown at the end of the bar instead of the raw value. */
+    display?: string;
+}
+
+export interface BarListProps {
+    items: BarListItem[];
+    emptyLabel: string;
+    barClassName?: string;
+}
+
+/* from components/metric-box.tsx */
+export interface MetricBoxProps {
+    label: string;
+    value: number | null;
+    suffix?: string;
+}
+
+/* from components/sprint-progress-card.tsx */
+export interface SprintProgressCardProps {
+    progress: SprintProgressInterface;
+}

@@ -3,7 +3,7 @@ import { Plus, UserCog } from "lucide-react";
 import { Button } from "@/atoms";
 import { EmptyState, Pagination, QueryBoundary } from "@/components";
 import { PageHeader } from "@/layouts";
-import { UserFormModal, UserRow } from "@/components/modules/users";
+import { UserDetailModal, UserFormModal, UserRow } from "@/components/modules/users";
 import { UsersSkeleton } from "@/components/skeletons";
 import { t, useUserForm, useUsersPage } from "@/hooks";
 
@@ -31,12 +31,24 @@ export const UsersView = () => {
             >
                 <div className="flex flex-col gap-3">
                     {page.users.map((user) => (
-                        <UserRow key={user.id} user={user} canEdit={page.canEdit} onToggleActive={() => page.toggleActive(user)} />
+                        <UserRow key={user.id} user={user} canEdit={page.canEdit} onToggleActive={() => page.toggleActive(user)} onOpen={() => page.openUser(user)} />
                     ))}
                 </div>
 
                 <Pagination meta={page.meta} onPageChange={page.setPage} onPerPageChange={page.setPerPage} isLoading={page.isLoading} />
             </QueryBoundary>
+
+            <UserDetailModal
+                summary={page.openedUser}
+                user={page.detail.user}
+                isLoading={page.detail.isLoading}
+                onClose={page.closeUser}
+                canChangeRole={page.canChangeRole}
+                onChangeRole={page.changeRole}
+                isChangingRole={page.isChangingRole}
+                canToggleActive={page.canToggleOpenedUser}
+                onToggleActive={() => { if (page.openedUser) page.toggleActive(page.openedUser); }}
+            />
 
             <UserFormModal open={page.isAddOpen} onClose={page.closeAdd} form={form} assignableRoles={page.assignableRoles} />
         </div>

@@ -1,4 +1,4 @@
-import { ClipboardList, Plus } from "lucide-react";
+import { ClipboardList } from "lucide-react";
 
 import { Button } from "@/atoms";
 import { Alert, EmptyState, QueryBoundary } from "@/components";
@@ -22,22 +22,18 @@ export const TasksView = () => {
         isOpen: page.isAddOpen,
         onCreated: (task) => { page.addTaskLocal(task); page.closeAdd(); },
     });
-    const isEmptySprint = page.tasks.length === 0 && !page.isFiltered;
-
     return (
         <div>
             <PageHeader
                 title={t("Task Management")}
                 description={t("Use the task detail dialog to move tasks between phases.")}
-                actions={isEmptySprint ? (
-                    page.canCreate && <Button size="sm" className="gap-1.5" icon={Plus} onClick={page.openAdd}>{t("Add Task")}</Button>
-                ) : (
+                actions={
                     <div className="flex items-center gap-2 text-sm text-text-secondary">
                         <span><strong className="text-text-dark">{page.totals.tasks}</strong> {t("tasks")}</span>
                         <span className="text-border">|</span>
                         <span><strong className="text-text-dark">{page.totals.donePoints}</strong>/{page.totals.totalPoints} {t("pts")}</span>
                     </div>
-                )}
+                }
             />
 
             {page.isReadOnly && <Alert className="mb-4">{t("This project or sprint is on hold or completed, so you can view it but not change it.")}</Alert>}
