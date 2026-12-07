@@ -114,7 +114,9 @@ export interface CompleteSprintModalProps {
 export interface UserDetailModalProps {
     summary: UserSummaryInterface | null;
     user: UserInterface | null;
-    isLoading: boolean;
+    /** Loading the details failed. */
+    isError: boolean;
+    onRetry: () => void;
     onClose: () => void;
     canChangeRole: boolean;
     onChangeRole: (role: RoleTier) => void;

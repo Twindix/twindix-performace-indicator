@@ -41,7 +41,8 @@ export const UsersView = () => {
             <UserDetailModal
                 summary={page.openedUser}
                 user={page.detail.user}
-                isLoading={page.detail.isLoading}
+                isError={page.detail.isError}
+                onRetry={page.detail.refetch}
                 onClose={page.closeUser}
                 canChangeRole={page.canChangeRole}
                 onChangeRole={page.changeRole}

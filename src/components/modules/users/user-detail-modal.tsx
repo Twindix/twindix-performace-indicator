@@ -1,17 +1,19 @@
-import { Briefcase, Calendar, Clock, FolderKanban, Mail, PowerOff, Shield, Zap } from "lucide-react";
+import { Briefcase, Calendar, Clock, FolderKanban, Mail, PowerOff, RefreshCw, Shield, Zap } from "lucide-react";
 
 import { Badge, Button, InfoItem, Skeleton } from "@/atoms";
-import { FormField, Modal, ModalContent, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, UserAvatar } from "@/components";
-import { ROLE_TIER_LABELS, ROLE_TIERS } from "@/constants";
+import { Alert, FormField, Modal, ModalContent, ModalHeader, ModalTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, UserAvatar } from "@/components";
+import { buttonsConstants, ROLE_TIER_LABELS, ROLE_TIERS } from "@/constants";
 import { t } from "@/hooks";
 import type { RoleTier, UserDetailModalProps } from "@/interfaces";
 import { isUserInactive } from "@/lib/users";
 import { formatDate, formatDateTime } from "@/utils";
 
 /** One user's details (`GET /users/{id}`), with the admin's role and activation controls. */
-export const UserDetailModal = ({ summary, user, isLoading, onClose, canChangeRole, onChangeRole, isChangingRole, canToggleActive, onToggleActive }: UserDetailModalProps) => {
-    const shown = user ?? summary;
-    if (!shown) return null;
+export const UserDetailModal = ({ summary, user, isError, onRetry, onClose, canChangeRole, onChangeRole, isChangingRole, canToggleActive, onToggleActive }: UserDetailModalProps) => {
+    // Open only while a user is selected; ignore details still in memory from a previous user.
+    if (!summary) return null;
+    const details = user?.id === summary.id ? user : null;
+    const shown = details ?? summary;
     const isInactive = isUserInactive(shown);
 
     return (
@@ -30,16 +32,24 @@ export const UserDetailModal = ({ summary, user, isLoading, onClose, canChangeRo
                     </div>
                 </ModalHeader>
 
-                {isLoading && !user ? (
-                    <div className="space-y-3 mt-4">{[...Array(4)].map((_, i) => <Skeleton key={i} className="h-5 w-2/3" />)}</div>
+                {/* The row only has a summary: wait for the full details before showing them. */}
+                {!details ? (
+                    isError ? (
+                        <div className="mt-4 flex items-center justify-between gap-3">
+                            <Alert>{t("Couldn't load this")}</Alert>
+                            <Button variant="outline" size="sm" icon={RefreshCw} onClick={onRetry}>{t(buttonsConstants.tryAgain)}</Button>
+                        </div>
+                    ) : (
+                        <div className="space-y-3 mt-4">{[...Array(5)].map((_, i) => <Skeleton key={i} className="h-5 w-2/3" />)}</div>
+                    )
                 ) : (
                     <div className="space-y-3 mt-4">
                         {shown.email && <InfoItem icon={Mail}>{shown.email}</InfoItem>}
-                        {user?.role_label && <InfoItem icon={Briefcase}>{user.role_label}</InfoItem>}
-                        {user?.presence_status && <InfoItem icon={Shield}>{t(user.presence_status === "active" ? "Active" : "Offline")}</InfoItem>}
-                        {user?.last_seen_at && <InfoItem icon={Clock}>{t("Last seen")} {formatDateTime(user.last_seen_at)}</InfoItem>}
+                        {details?.role_label && <InfoItem icon={Briefcase}>{details.role_label}</InfoItem>}
+                        {details?.presence_status && <InfoItem icon={Shield}>{t(details.presence_status === "active" ? "Active" : "Offline")}</InfoItem>}
+                        {details?.last_seen_at && <InfoItem icon={Clock}>{t("Last seen")} {formatDateTime(details.last_seen_at)}</InfoItem>}
                         {shown.projects_count !== undefined && <InfoItem icon={FolderKanban}>{shown.projects_count} {t("projects")}</InfoItem>}
-                        {user?.created_at && <InfoItem icon={Calendar}>{t("Joined")} {formatDate(user.created_at)}</InfoItem>}
+                        {details?.created_at && <InfoItem icon={Calendar}>{t("Joined")} {formatDate(details.created_at)}</InfoItem>}
                     </div>
                 )}
 
