@@ -17,6 +17,7 @@ export const TasksView = () => {
         moveTask: page.moveTask,
         onClose: page.closeTask,
         isReadOnly: page.isReadOnly,
+        isWorkActive: page.isWorkActive,
     });
     const addForm = useAddTaskForm({
         isOpen: page.isAddOpen,

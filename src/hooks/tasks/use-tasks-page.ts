@@ -20,7 +20,7 @@ import { useUpdateTaskStatus } from "./use-update-task-status";
  */
 export const useTasksPage = () => {
     const activeSprintId = useAppSelector((state) => state.sprint.activeSprintId);
-    const { isReadOnly } = useReadOnlyScope();
+    const { isReadOnly, isWorkActive } = useReadOnlyScope();
     const canCreate = usePermissions().tasks.create() && !isReadOnly;
     const filters = useFilters(TASK_FILTER_KEYS);
     const [search, setSearch] = useState("");
@@ -116,5 +116,6 @@ export const useTasksPage = () => {
         closeAdd: addModal.close,
         canCreate,
         isReadOnly,
+        isWorkActive,
     };
 };

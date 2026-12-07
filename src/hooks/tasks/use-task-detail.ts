@@ -18,7 +18,7 @@ import { useTaskHistory } from "./use-task-history";
  * Everything inside the task modal: status moves (guide section 5), requirements (load, tick, and for
  * admins add/edit/delete), history, moving the task to another sprint, and deleting it.
  */
-export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onClose, isReadOnly }: UseTaskDetailArgs) => {
+export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onClose, isReadOnly, isWorkActive }: UseTaskDetailArgs) => {
     const p = usePermissions();
     const isAdmin = p.role === "admin";
     const activeProjectId = useAppSelector((state) => state.project.activeProjectId);
@@ -124,7 +124,7 @@ export const useTaskDetail = ({ task, patchTask, removeTaskLocal, moveTask, onCl
             status: to,
             label: getTaskStatusMeta(to).label,
             direction: task && TASK_STATUS_MOVES[task.status].forward.includes(to) ? "forward" as const : "back" as const,
-            blockedReason: task ? getStatusMoveBlocker(task, to) : null,
+            blockedReason: task ? getStatusMoveBlocker(task, to, { isWorkActive }) : null,
         })),
         /** Moves the task on, then closes the window once the change is saved. */
         moveTo: async (to: TaskStatus) => { if (task && await moveTask(task, to)) onClose(); },
