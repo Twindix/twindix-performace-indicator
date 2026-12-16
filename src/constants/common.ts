@@ -1,8 +1,3 @@
-export const DEMO_USERS = [
-  { role: "ADMIN",   email: "admin@twindix.com",   password: "password" },
-  { role: "MEMBER",  email: "member@twindix.com",  password: "password" },
-];
-
 export const commonData = {
     appName: "Twindix Performance Indicator",
     brandName: "Twindix",

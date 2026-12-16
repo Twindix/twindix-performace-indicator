@@ -113,7 +113,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Password": { en: "Password", ar: "كلمة المرور" },
     "Enter your email": { en: "Enter your email", ar: "أدخل بريدك الإلكتروني" },
     "Enter your password": { en: "Enter your password", ar: "أدخل كلمة المرور" },
-    "Demo Credentials": { en: "Demo Credentials", ar: "بيانات الدخول التجريبية" },
 
     // Error boundary
     "Something Went Wrong": { en: "Something Went Wrong", ar: "حدث خطأ ما" },
@@ -438,7 +437,6 @@ export const TRANSLATIONS: Record<string, Record<"en" | "ar", string>> = {
     "Your password was changed. Sign in with the new one.": { en: "Your password was changed. Sign in with the new one.", ar: "تم تغيير كلمة المرور. سجّل الدخول بالجديدة." },
     "Your tasks and how they're going": { en: "Your tasks and how they're going", ar: "مهامك وكيف تسير" },
     "days left": { en: "days left", ar: "أيام متبقية" },
-    "password is": { en: "password is", ar: "كلمة المرور هي" },
     "Last seen": { en: "Last seen", ar: "آخر ظهور" },
     "projects": { en: "projects", ar: "مشاريع" },
     "Role": { en: "Role", ar: "الدور" },

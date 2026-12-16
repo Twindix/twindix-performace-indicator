@@ -5,8 +5,6 @@ export const authConstants = {
         passwordReset: "Your password was changed. Sign in with the new one.",
         passwordChanged: "Password changed. Your other devices were signed out.",
     },
-    /** Shown in the demo credentials box on the login page. */
-    demoPassword: "password",
     errors: {
         loginFailed: "Login failed. Please try again.",
         updateMeFailed: "Failed to update your profile.",

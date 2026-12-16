@@ -13,7 +13,7 @@ export { appConstants } from "./app";
 export { CALENDAR_MONTHS, CALENDAR_MONTHS_SHORT, CALENDAR_WEEKDAYS, TIME_PICKER_DEFAULT_HOUR, TIME_PICKER_MINUTES } from "./calendar";
 export { DATE_FORMAT_OPTIONS, DEFAULT_APP_SETTINGS, LANGUAGE_OPTIONS } from "./settings";
 export { apisData } from "./apis";
-export { commonData, DEMO_USERS } from "./common";
+export { commonData } from "./common";
 export { routesData } from "./routes";
 export { sidebarItems } from "./sidebar";
 export { TRANSLATIONS } from "./translations";
